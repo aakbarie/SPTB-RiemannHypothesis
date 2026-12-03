@@ -1,19 +1,28 @@
-# Paper 3: metric rigidity formalization
+# Paper III: spectral-rigidity pilot
 
-Theorems about the real two-dimensional generator
-A = [[eta, -gamma], [gamma, eta]] and positive metric
-G = [[a,c],[c,b]]. The central claim is that
-A-transformation cannot preserve G when eta != 0.
-The quantitative inequality bounds |eta| by a normalized
-diagonal symmetry defect.
+The pilot encodes scalar diagonal entries of AᵀG + GA for
+A = [[eta,-gamma],[gamma,eta]] and G = [[a,c],[c,b]].
+It does not formalize the matrix correspondence itself or construct an
+arithmetic invariant metric. It is not an RH proof.
 
-These claims do not establish existence of any arithmetic metric
-for zeta, and cannot be used as a proof of the Riemann Hypothesis.
+The 20 theorem declarations cover six rigidity/Casimir statements, three
+generic observation statements, five prime arithmetic/real exponent
+statements, one radial distinction statement, one pointwise passivity
+identity, and four signed ramp/Schur statements. Full complex three-prime
+injectivity, entropy limits, convolution and integrated dissipation,
+infinite-dimensional Schur extension and the arithmetic compatibility
+bridge are not formalized.
 
-Build from this directory:
-lake exe cache get
-lake build StructuralSpectralRigidity
-lake env lean Check.lean
+## Replay
 
-Until GitHub Actions succeeds and reports the axioms,
-the source is a verification candidate, not a kernel-checked proof.
+From this directory:
+
+    lake exe cache get
+    lake build StructuralSpectralRigidity
+    lake env lean Check.lean > axiom-report.txt
+    python3 audit.py axiom-report.txt
+
+The audit validates the explicitly inventoried scalar module using a
+restricted source declaration convention, not a general Lean parser.
+Only propext, Classical.choice and Quot.sound are allowed.
+See VERIFICATION.md for historical evidence and remaining gates.
