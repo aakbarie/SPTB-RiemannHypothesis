@@ -1,0 +1,78 @@
+name: Paper 3 spectral metric verification
+on:
+  push:
+    branches: [paper3-lean-metric-rigidity]
+    paths:
+      - 'lean-paper3/**'
+      - '.github/workflows/paper3-lean.yml'
+  pull_request:
+    paths:
+      - 'lean-paper3/**'
+      - '.github/workflows/paper3-lean.yml'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        working-directory: lean-paper3
+        run: lake exe cache get
+      - name: Compile theorem module
+        working-directory: lean-paper3
+        run: lake build StructuralSpectralRigidity
+      - name: Audit theorem axioms
+        working-directory: lean-paper3
+        run: |
+          set -o pipefail
+          lake env lean Check.lean | tee axiom-report.txt
+          python3 audit.py axiom-report.txt
+      - name: Reject real Lean negative fixtures
+        working-directory: lean-paper3
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+          from audit import validate
+          fixtures = [
+              ("theorem admitted : False := by sorry", "admitted", "sorryAx"),
+              ("axiom custom : False\ntheorem unauthorized : False := custom", "unauthorized", "custom"),
+          ]
+          for source, name, forbidden in fixtures:
+              p = Path("NegativeFixture.lean")
+              try:
+                  p.write_text(source + "\n#print axioms " + name + "\n")
+                  result = subprocess.run(["lake", "env", "lean", str(p)], capture_output=True, text=True, check=True)
+                  print(result.stdout)
+                  try:
+                      validate({name}, result.stdout)
+                  except ValueError as error:
+                      if forbidden not in str(error):
+                          raise
+                      print("Rejected as expected:", error)
+                  else:
+                      raise AssertionError("Unsafe fixture accepted")
+              finally:
+                  p.unlink(missing_ok=True)
+          PY
+      - name: Record replay provenance
+        working-directory: lean-paper3
+        run: |
+          git rev-parse HEAD > replay-provenance.txt
+          git show -s --format='%P' HEAD >> replay-provenance.txt
+          lake env lean --version >> replay-provenance.txt
+          git -C .lake/packages/mathlib rev-parse HEAD >> replay-provenance.txt
+      - name: Archive verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper3-verification
+          path: |
+            lean-paper3/axiom-report.txt
+            lean-paper3/replay-provenance.txt
+            lean-paper3/lake-manifest.json
