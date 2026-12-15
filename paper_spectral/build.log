@@ -151,3 +151,6 @@ Checking Reciprocal
 'PaperIII.cosineCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PaperIII.Windows.reciprocalIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PaperIII.Windows.linearIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking V4Check
+'PaperIII.Windows.v4Criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.v4Reflection' depends on axioms: [propext, Classical.choice, Quot.sound]

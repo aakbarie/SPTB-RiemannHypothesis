@@ -6,7 +6,7 @@
 
 ## Paper III — Spectral Rigidity Under Observational Compression
 
-[Manuscript](paper_spectral/Paper-III-v3.pdf) · [Alpha-one verification supplement](paper_spectral/Paper-III-Alpha-One.pdf) · [Lean sources and build instructions](paper_spectral/README.md)
+[Manuscript v4](paper_spectral/Paper-III-v4.pdf) · [Alpha-one verification supplement](paper_spectral/Paper-III-Alpha-One.pdf) · [Lean sources and build instructions](paper_spectral/README.md)
 
 Lean verifies the mixed growth identity for all three scores under the
 square-summable bin and window hypotheses. The reciprocal-weight result at

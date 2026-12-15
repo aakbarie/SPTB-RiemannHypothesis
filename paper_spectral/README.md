@@ -1,6 +1,8 @@
 # Paper III · Mixed growth at alpha one
 
-Start with the [alpha-one supplement](Paper-III-Alpha-One.pdf) to the [v3 manuscript](Paper-III-v3.pdf). It supersedes the [earlier verification report](Paper-III-Verification.pdf). The clean build checks 120 theorems and lemmas across 32 modules. The paper's counterexamples and the separate two-grid argument are outside the scope of this build.
+Start with [Paper III v4](Paper-III-v4.pdf) or its [LaTeX source](Paper-III-v4.tex). Section 12 describes the pinned 32-module build with 120 results. This directory includes two further proofs in [V4Check.lean](V4Check.lean), bringing the total to 122 theorems and lemmas across 33 modules. The counterexamples and two-grid theorem remain manuscript proofs.
+
+The [v3 manuscript](Paper-III-v3.pdf), [earlier verification report](Paper-III-Verification.pdf) and [alpha-one supplement](Paper-III-Alpha-One.pdf) remain available for comparison.
 
 ## Reproduce
 
@@ -19,6 +21,7 @@ The script downloads Mathlib v4.19.0 and the needed caches. For an existing chec
 
 All names below are in PaperIII.
 
+* V4Check.lean proves Windows.v4Criterion, the three-way confinement criterion in Section 9 at reciprocal weight, and v4Reflection, the critical-line equivalence under reflection symmetry of the support.
 * Identity.lean provides Windows.identity, Windows.mixedRateBins, Windows.alphaOne and Windows.linear. The existence theorem constructs a fixed value representative. The rate conclusion holds for each of the three channels and any such representative.
 * Reciprocal.lean gives Windows.reciprocalIdentity, the finite cosine identity and Windows.linearIff. The input m is an abstract multiplicity function on complex numbers. UnitCount bounds total multiplicity in each unit bin. The hypotheses include the count budget in Windows separately.
 * Endpoint.lean derives square summability of the logarithmic reciprocal majorant. Kernel.lean proves the discrete bilinear bound. Average.lean obtains the continuous estimate from a product of interval integrals.
