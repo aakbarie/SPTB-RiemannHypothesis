@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{myheadings}
+\markright{Paper III \quad / \quad Verification supplement \hfill 15 December 2026\quad}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+{\LARGE\bfseries The mixed growth identity at $\alpha=1$}\par
+{\large A Lean 4 supplement to \emph{Spectral Rigidity under Observational Compression}}
+
+\textbf{Result.} For a combined spectrum $A:\C\to\C$, set
+\[
+ d=\sup(\{0\}\cup\{\Re w:A(w)\ne0\}),\qquad
+ b_k=\sum_{k\le\Im w<k+1}|A(w)|.
+\]
+Under the window conditions below and $\sum_{k\in\Z}b_k^2<\infty$, Lean constructs one field $f$ as the limit of height cuts in $L^2(0,U)$ for every $U>0$. For each horizon $T$, only the derivative uses the observation cutoff $X(T)$. With $G_X(t)=\sum_{|\Im w|\le X}w A(w)e^{wt}$, the result is
+\[
+ \boxed{\displaystyle
+ \lim_{T\to\infty}\frac{\log(1+S_T(f,G_{X(T)}))}{T}=2d
+ \qquad (S=D,\ W,\ F_X).}
+\]
+The theorem \texttt{Windows.identity} includes existence. \texttt{Windows.mixedRateBins} applies to every representative with this local limit. Both are in \texttt{Identity.lean} under \texttt{PaperIII}. The bin hypothesis allows any square-summable majorant of all finite bin masses.
+
+\textbf{Scores.} On a cell $I$ of length $\ell$ with midpoint $q$, use the line $p_I$ with centered intercept $\ell^{-1}\int_I f$ and slope $12\ell^{-3}\int_I(t-q)f(t)\,dt$. Then $D$ sums $\lambda_I\|G_X-p_I'\|_2^2$ and $F_X$ adds the squared value residuals. $W$ sums the infima of the joint cost over arbitrary affine lines on each cell. The proof uses these formulas directly.
+
+\textbf{Window conditions.} The precise interface is \texttt{Windows} in \texttt{Canonical.lean}, together with eventual \texttt{Grid.Separated}. The supported modes lie in a strip $|\Re w|\le M$. The nonzero exponents retained are exactly the supported ones of height at most $X$, where $X\to\infty$, $X=o(T)$. Their finite count $n$ satisfies $n\log(2+X+n)=o(T)$. These cuts also imply local finiteness. The auxiliary radius is eventually $T$.
+
+The finitely many positive-length cells lie in $[0,T]$ with disjoint interiors and total length at most $T$. A selected cell starts at $s$ with $s/T\to1$ and has $\ell\log T$ and $\lambda\log^2T$ bounded below by a positive constant. All weights obey
+\[
+ 0\le\lambda_I\le B_T,\qquad \lambda_I\le B_T\ell_I^2,\qquad
+ B_T\ge1,\qquad \log B_T=o(T).
+\]
+This result uses the same rate conditions for all three scores. The separate relaxation for $W$ in the manuscript is outside this verification.
+
+\newpage
+{\LARGE\bfseries From bin masses to a fixed field}
+
+\textbf{1. Two interval integrals.} Write $P(t)=\sum_{w\in u} A(w)e^{wt}$ for any finite subsum. For every $-1\le x\le0$, the interval $[x,x+T+1]$ contains $[0,T]$. Thus
+\[
+ \int_0^T|P(t)|^2dt\le\int_{-1}^0\!\int_0^{T+1}|P(x+y)|^2dy\,dx .
+\]
+Each pair $w,v$ now contributes a product of two integrals $J(a,b;z)=\int_a^b e^{zt}dt$, with $z=w+\overline v$. If $|e^{zt}|\le H$ on the interval, then $|J|\le(b-a)H$ and $|z||J|\le2H$. For bin indices $i,j$, $|i-j|\le1+|z|$. Consequently
+\[
+ (1+|i-j|)|J|\le(2+2(b-a))H.
+\]
+This argument includes $z=0$. The product yields the summable kernel $K(k)=(1+|k|)^{-2}$. Applying $2ab\le a^2+b^2$ to bin masses $b_i(u)$ gives the checked bound
+\[
+ \int_0^T|P|^2\le 4e^{2M}(2T+4)e^{2d(T+1)}
+ \left(\sum_{k\in\Z}K(k)\right)\sum_i b_i(u)^2 .
+\]
+
+\textbf{2. Convergence and fitting.} Applying this bound to differences of height cuts proves the Cauchy condition. Completeness and agreement on overlaps give a common representative on the positive half-line. With $E_I=\int_I |f|^2$, the proof bounds the fitted intercept by $\sqrt{E_I/\ell}$ and the slope by $12\sqrt{E_I/\ell^3}$. In particular, for $\lambda_I\le P_*$ and $\lambda_I\le B\ell_I^2$ with $B\ge1$,
+\[
+ F_X\le628B\int_0^T|f|^2+2P_*\int_0^T|G_X|^2 .
+\]
+The derivative bin masses are bounded by $(M+X)b_k$. The upper rate follows. The late-cell shift argument from the previous build supplies the lower rate independently of the fitted slope.
+
+\textbf{3. Reciprocal weights.} Let $m:\C\to\N$ vanish at zero, satisfy $m(\overline\rho)=m(\rho)$, and have total multiplicity at most $C\log(2+|k|)$ in each unit height bin. At $w=\rho-\sigma$ use $A(w)=m(\rho)/|\rho|$. Lean derives $b_k\ll\log(2+|k|)/(1+|k|)$ and proves square summability. It verifies the cosine expansion of each finite cut and the rate $2\sup(\{0\}\cup\{\Re\rho-\sigma:m(\rho)>0\})$ in \texttt{Windows.reciprocalIdentity}.
+
+With $\lambda_I(1+X)^2$ and $\lambda_I/\ell_I^2$ uniformly bounded, \texttt{Windows.linearIff} proves $S_T=O(T)$ exactly when every supported $\Re\rho\le\sigma$. The zero-count and window hypotheses remain inputs. No independent linear estimate for zeta zeros, identification with a prime-counting error, or proof of RH follows.
+\end{document}

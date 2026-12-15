@@ -6,11 +6,13 @@
 
 ## Paper III — Spectral Rigidity Under Observational Compression
 
-[Manuscript](paper_spectral/Paper-III-v3.pdf) · [Verification supplement](paper_spectral/Paper-III-Verification.pdf) · [Lean sources and build instructions](paper_spectral/README.md)
+[Manuscript](paper_spectral/Paper-III-v3.pdf) · [Alpha-one verification supplement](paper_spectral/Paper-III-Alpha-One.pdf) · [Lean sources and build instructions](paper_spectral/README.md)
 
-The Lean project checks the spectral confinement implication and two growth-rate
-results. The mixed upper bound under the full unit-bin hypothesis and the
-application to actual zeta zeros remain outside the formal verification.
+Lean verifies the mixed growth identity for all three scores under the
+square-summable bin and window hypotheses. The reciprocal-weight result at
+α = 1 assumes a unit-bin multiplicity bound. Establishing that input for
+actual zeta zeros and proving an independent linear score bound remain open
+in this formalization.
 
 ## Witness Functors revision (November 2026)
 
