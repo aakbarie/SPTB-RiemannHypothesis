@@ -1,0 +1,94 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Witness
+'PaperIII.least' does not depend on any axioms
+'PaperIII.unique_on_range' does not depend on any axioms
+'PaperIII.strict_chain' does not depend on any axioms
+Checking Admissibility
+'PaperIII.completeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.localScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.rateSqueeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Isolation
+'PaperIII.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.gainBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.smallExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Energy
+'PaperIII.amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transfer
+'PaperIII.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.growthChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge
+'PaperIII.oneCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rate
+'PaperIII.growthFromCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Synthesis
+'PaperIII.CellData.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.rateOfCertificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Construct
+'PaperIII.continuous_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.smallStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.waveBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Loss
+'PaperIII.logLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Costs
+'PaperIII.Block.centerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Block.intBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Block.fitBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Block.energyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Block.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Estimate
+'PaperIII.Block.Fupper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Block.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Block.liftLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Series
+'PaperIII.signalCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.signalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.derivBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grid
+'PaperIII.Channel.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Grid.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Grid.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Grid.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EndToEnd
+'PaperIII.fullRateAbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.fixedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.upperExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Confinement
+'PaperIII.Edge.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Grid.nonnegAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Grid.lowerAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.lowerEnvelopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.lowerRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.confinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Polynomial
+'PaperIII.polynomialConfinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.scheduleLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Truncated
+'PaperIII.fullRateCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.finiteBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.cutUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.upperCutExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Counting
+'PaperIII.countBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Canonical
+'PaperIII.Windows.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Main
+'PaperIII.Windows.edgeData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Windows.horocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Windows.mixedRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Windows.truncatedRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Example
+'PaperIII.Example.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Example.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperIII.Example.growingMode' depends on axioms: [propext, Classical.choice, Quot.sound]

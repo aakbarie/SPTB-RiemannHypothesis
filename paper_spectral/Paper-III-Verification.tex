@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{myheadings}
+\markright{Paper III v3 \quad / \quad Lean verification supplement \hfill 15 December 2026\quad}
+\begin{document}
+{\LARGE\bfseries What Lean proves about spectral growth}\par
+{\large Verification supplement to \emph{Spectral Rigidity under Observational Compression}}
+
+\textbf{Result.} Lean checks the confinement implication for the mixed score without assuming absolute summability. It also checks the rate identity end to end for two specified spectral models. The general mixed upper bound at the square-summable bin threshold remains open in the formalization.
+
+\section*{Three checked statements}
+Write $A(w)$ for the combined coefficient at exponent $w$, with zero assigned off the support. Put
+\[
+ d=\sup\big(\{0\}\cup\{\Re w:A(w)\ne0\}\big),\qquad
+ G_T(t)=\sum_{0\ne w,\,|\Im w|\le X(T)}w A(w)e^{wt},
+\]
+where the finite sum runs over supported modes. The three scores are the weighted derivative penalty $D$, the value-first cost $F_X$, and the joint infimum $W$. All statements use the window hypotheses on page 2 and hold for each of these scores separately. The names below are in the Lean namespace \texttt{PaperIII.Windows}.
+
+\textbf{1. Confinement.} \texttt{horocycle} checks for any $C>0$ the implication
+\[
+ \big[S(T)\le C T\log T\log\log T\text{ eventually}\big]
+ \quad\Longrightarrow\quad
+ \forall w,\ A(w)\ne0\ \Longrightarrow\ \Re w\le0.
+\]
+The value observation may depend on $T$. The proof works for every fitted slope because a constant is removed by a zero-frequency factor. The theorem assumes the displayed growth bound. It supplies no independent estimate proving that bound for zeta zeros.
+
+\textbf{2. Mixed rate.} \texttt{mixedRate} uses the fixed value field $f(t)=\sum_w A(w)e^{wt}$ and the truncated derivative $G_T$. Under $\sum_w|A(w)|<\infty$, Lean checks
+\[
+ \lim_{T\to\infty}\frac{\log(1+S(T))}{T}=2d.
+\]
+The proof constructs the lower certificate, bounds its loss, and derives the upper estimate from absolute summability. Its public statement takes no rate envelope as a premise.
+
+\textbf{3. Both channels truncated.} \texttt{truncatedRate} proves the same limit for bounded coefficients when the value field also uses the retained nonzero modes. This changes the observation model. It does not prove the mixed upper estimate for a conditionally convergent value series.
+\newpage
+\section*{What the hypotheses mean}
+The type \texttt{Windows} represents the spectral and geometric inputs in an analytic form. All asymptotic conditions are along real $T\to\infty$.
+\begin{enumerate}
+\item The support lies in a bounded real strip. The finite retained set contains exactly the supported nonzero modes with $|\Im w|\le X(T)$ eventually. The cutoff grows to infinity with $X(T)/T\to0$. Finiteness on compact sets follows from the cutoff description.
+\item The retained count $m$ satisfies $m\log(2+X+m)/T\to0$. The proof derives $(m+1)(1+\log T)/T\to0$. The internal scale $R=T$ is bookkeeping, not the cutoff or the mesh width.
+\item Cells lie in $[0,T]$ and their lengths sum to at most $T$. Interior disjointness suffices. One cell starts at $s$ with $s/T\to1$ and has length at least $c/\log T$ and weight at least $c/\log^2 T$ for some fixed $c>0$.
+\item An envelope $B\ge1$ bounds both $\lambda_I$ and $\lambda_I/\ell_I^2$ on every cell, with $\log B/T\to0$. This accommodates the rate-admissible schedules of v3. The separate weaker condition for the joint score and the linear bound under confinement require further work.
+\end{enumerate}
+
+\textbf{Definition check.} For each cell the code uses the mean and the centered first moment multiplied by $12/\ell_I^3$ as the affine fit. The joint score is the sum of infima over complex affine pairs. Its lower bound holds for every slope. The equivalence of the moment formula to the abstract orthogonal projection is standard and has not itself been derived from the Hilbert-space axioms in this project. For the arbitrary value input in the confinement theorem, use locally $L^2$ fields for the manuscript interpretation. Lean's integrals are total functions.
+
+\textbf{Concrete test.} \texttt{Example.growingMode} constructs the spectrum $A(1)=1$ with all other coefficients zero, a last cell of length $1/\log T$, weight $1/\log^2 T$, and cutoff $\log T$. Lean proves the window hypotheses and the rate $2$ for each score.
+
+\textbf{Build record.} Lean 4.19.0 and Mathlib v4.19.0 checked 71 declarations across 22 files. The transcript reports only standard Lean axioms. There are no proof placeholders or custom axioms. Declaration counts measure compiled results, not coverage of the paper.
+
+\textbf{Remaining gap.} Section 4 of v3 assumes $\sum_k(\sum_{k\le\Im w<k+1}|A(w)|)^2<\infty$. Formalizing its unit-interval estimate and local $L^2$ passage to the limit would remove the main extra hypothesis. The two-grid and Laplace argument, the differential alternative, spectral examples of failure, and instantiation with actual zeta zeros remain outside the completed chain.
+\end{document}
