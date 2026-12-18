@@ -1,5 +1,10 @@
 # Archived material
 
+## `README-2026-03.md`
+The repository's top-level README as it stood through December 2026, written for the
+March 2026 SPTB manuscript. Kept for history. Several of its claims were later corrected
+or narrowed; the main README lists their current status.
+
 ## `paper-legacy-2025-10/`
 The older (October 2025) working copy of the SPTB manuscript, formerly at `paper/`.
 **Superseded by the canonical manuscript in `../paper_clean/`** (March 2026), which is

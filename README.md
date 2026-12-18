@@ -1,334 +1,93 @@
 # SPTB-RiemannHypothesis
-**Author**: Akbar Akbari Esfahani
-**Affiliation**: Independent Researcher
-**Contact**: akbar.esfahani@gmail.com
-**Date**: March 2026
 
-## Paper III — Spectral Rigidity Under Observational Compression
+**Akbar Akbari Esfahani**, independent researcher · akbar.esfahani@gmail.com
 
-[Manuscript v4](paper_spectral/Paper-III-v4.pdf) · [Alpha-one verification supplement](paper_spectral/Paper-III-Alpha-One.pdf) · [Lean sources and build instructions](paper_spectral/README.md)
+This repository holds a sequence of research drafts on one question: how much of an exponential sum's spectrum can be recovered from blockwise affine approximation residuals? The motivating case is the field built from the nontrivial zeros of the Riemann zeta function.
 
-Lean verifies the mixed growth identity for all three scores under the
-square-summable bin and window hypotheses. The reciprocal-weight result at
-α = 1 assumes a unit-bin multiplicity bound. Establishing that input for
-actual zeta zeros and proving an independent linear score bound remain open
-in this formalization.
+Nothing here proves the Riemann Hypothesis. At σ = 1/2 the main results are criteria equivalent to RH under stated hypotheses. They do not supply the independent bound that a proof would need.
 
-## Witness Functors revision (November 2026)
+## Start here: Paper III (December 2026)
 
-The revised [Witness Functors manuscript](paper_witness/main.pdf),
-[LaTeX source](paper_witness/main.tex), and
-[claim-by-claim revision record](paper_witness/REVISION_NOTES.md) are in
-`paper_witness/`. The revision separates observational limits from model error,
-defines explicit categorical actions, and corrects the identification with SPTB.
-It does not rely on the all-spectrum detection and variance claims in the older
-SPTB text below. Those claims retain the analytic obligations documented in the
-revision. See [build and verification instructions](paper_witness/README.md).
+**Spectral rigidity under observational compression: admissibility, obstruction and certified refinement.** Research draft v4, 15 December 2026.
 
----
+[Manuscript v4 (PDF)](paper_spectral/Paper-III-v4.pdf) · [LaTeX source](paper_spectral/Paper-III-v4.tex) · [α = 1 verification supplement](paper_spectral/Paper-III-Alpha-One.pdf) · [Lean sources and build instructions](paper_spectral/README.md)
 
-## Abstract
+> A fixed exponential field and its spectrally truncated derivative determine three affine approximation scores. Each recovers twice the positive spectral edge as its logarithmic growth rate. Two interval averages control the infinite field under a square-summable bin condition. A single late cell isolates each growing mode. This includes reciprocal weights under a logarithmic count hypothesis. Lean verifies the mixed identity, including the case α = 1. Counterexamples and a separate two-grid argument clarify what values alone can reveal.
 
-We introduce the **Spline-Penalized Tail Bound (SPTB)** functional, a finite-window
-criterion for detecting off-critical zeros of automorphic *L*-functions. We prove a
-rigorous **detection theorem**: any zero with &beta; > &sigma; forces exponential growth
-F<sub>&lambda;</sub> &Gt; e<sup>2(&beta;&minus;&sigma;)T</sup>, while the on/left regime
-obeys an unconditional polynomial bound
-F<sub>&lambda;</sub> = O(T log T log log T). We *conjecture* (and do not prove) the
-converse ("Horocycle Conjecture"), so our contribution is a proven detector rather than
-an equivalence. We validate numerically (slope agreement within 0.03% at T = 5 &times; 10<sup>4</sup>)
-and give a heuristic geometric interpretation.
+### Main results
 
-**Key Results**:
-- **Detection Theorem** (proven): Off-line zero &rArr; exponential growth in F<sub>&lambda;</sub>
-- **Horocycle Conjecture** (proposed): Polynomial boundedness &rArr; all zeros on-line
-- **Empirical validation**: 0.03% slope agreement at T = 5 &times; 10<sup>4</sup> using ~80 Odlyzko zero ordinates
+- **Growth identity (Theorem 1).** For rate-admissible observation schedules, each of the three scores grows at exponential rate exactly 2d, where d is the positive spectral edge.
+- **Exact cell comparison (Theorem 2).** The fitted score and the optimal score differ by an explicit projection gap, with a sharp comparison factor.
+- **Two failures of observation (Section 3).** A field that grows exponentially yet is invisible to value and true-derivative residuals, and a bounded field whose score is inflated exponentially by a badly weighted final cell.
+- **Confinement criterion (Section 9).** At reciprocal weight, under the schedule conditions and a bound on multiplicity in each unit bin, three statements are equivalent: every exponent has real part at most σ; a score is O(T); the score is O(T log T log log T). Under reflection symmetry of the support, real part at most 1/2 is equivalent to real part exactly 1/2.
 
----
+### What Lean checks
 
-## Quick Start
+122 theorems and lemmas across 33 modules, built with Lean 4.19.0 and Mathlib v4.19.0, with no `sorry`. The axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. The counterexamples and the two-grid theorem are proved in the manuscript, not in Lean.
 
-### Prerequisites
-```r
-# Required R packages
-install.packages(c(
-  "data.table", "dplyr", "purrr", "tidyr",
-  "ggplot2", "ggrepel", "readr", "stringr",
-  "scales", "MASS"
-))
+### What is not proved
 
-# Optional: for arbitrary precision at extreme T
-install.packages("Rmpfr")
+- The unit-bin zero count for the actual zeta function is a hypothesis of the Lean development, not a theorem in it.
+- No independent linear bound for the zeta score is proved, so the criterion does not establish RH.
+- The reviews in this repository were carried out by AI agents. They are not human peer review.
+
+### Reproduce
+
+From `paper_spectral/`, on Linux with Git, Bash, GNU coreutils, Python 3 and elan:
+
+```sh
+sha256sum -c SHA256SUMS
+set -o pipefail
+bash check.sh | tee replay.log
+python3 audit.py replay.log
 ```
 
-### Running the Analysis
-```bash
-# 1. Clone the repository
-git clone https://github.com/aakbarie/SPTB-RiemannHypothesis.git
-cd SPTB-RiemannHypothesis
+## Earlier manuscripts
 
-# 2. Run the analysis
-cd numerical_analysis
-Rscript sptb_analysis.R
+| Directory | Manuscript | Status |
+| --- | --- | --- |
+| [`paper_witness/`](paper_witness/README.md) | *Witness Functors: Representational Limits, Approximation, and Certified Refinement* (November 2026) | Revised. Separates observation loss from model error and corrects the earlier identification with SPTB. See the [revision record](paper_witness/REVISION_NOTES.md). |
+| [`paper_amplitude/`](paper_amplitude/README.md) | *Complementary-Mesh Reconstruction and an Amplitude Criterion for Zeta-Zero Confinement* (September 2026) | Conditional equivalence for the fixed full field, α ≥ 1, on the exact mesh κ/log T, with finite-field numerics. No independent RH bound. |
+| [`docs/research/`](docs/research/README.md) | Proof drafts and AI review record behind the amplitude paper | Development notes. |
+| [`paper_clean/`](paper_clean/README.md) | *A Structural Spline-Penalized Tail Bound for L-Functions* (March 2026) | Historical. Superseded in part; see below. |
+| [`archive/`](archive/README.md) | October 2025 manuscript and the [original March 2026 README](archive/README-2026-03.md) | Kept for history. Do not cite. |
 
-# 3. View results
-ls sptb_out/
+### Status of the March 2026 claims
+
+- **Detection theorem.** Review found that the lower-bound lemmas behind the March statement are false ([docs/research](docs/research/README.md), step 6), so the March proof does not stand as written. Paper III's growth identity is the corrected statement.
+- **Horocycle Conjecture (the converse).** Proved in a narrowed form: fixed full field, α ≥ 1, exact mesh κ/log T ([paper_amplitude](paper_amplitude/README.md)). Paper III, Section 9 gives a reciprocal-weight version checked in Lean. A bound along an arbitrary comparable mesh width is not covered.
+- **Convergence at α = 1.** The March claim of absolute convergence was incorrect. A unit-bin L² construction replaces it.
+- **Numerics.** The bias-regime runs inject synthetic off-line zeros and recover their growth rate 2η. They test the implementation, not RH. The variance runs use about 80 zero ordinates with γ ≤ 200.
+- **Comparison with Connes, Berry-Keating, Balazs-Voros and Li.** Not carried forward.
+
+## Repository layout
+
+```
+paper_spectral/       Paper III: manuscript, Lean sources, build and audit scripts
+paper_witness/        Witness Functors manuscript and verifier
+paper_amplitude/      Amplitude confinement manuscript and numerics
+docs/research/        Proof drafts and AI review reports
+paper_clean/          March 2026 SPTB manuscript (historical)
+numerical_analysis/   R code and outputs for the March 2026 manuscript
+data/                 Odlyzko zero ordinates
+archive/              October 2025 manuscript and the March 2026 README
 ```
 
----
+## Data
 
-## Main Results
+`data/zeros_1.txt` holds the first 100,000 zero ordinates from A. M. Odlyzko's [tables of zeros of the Riemann zeta function](https://www-odlyzko.dtc.umn.edu/zeta_tables/).
 
-### Figure 1: Detection Signature
+## Citation
 
-![Empirical vs Theory](numerical_analysis/sptb_out/bias_tail_slope_vs_theory.png)
-
-Linear agreement between empirical exponential slopes and theoretical prediction 2&eta;
-across T &isin; [10<sup>4</sup>, 5 &times; 10<sup>4</sup>].
-
-### Figure 2: Exponential Bias Regime
-
-![Semilog Action](numerical_analysis/sptb_out/bias_total_diff_grid.png)
-
-Exponential signature when synthetic off-line zeros (&beta; > &sigma;) are introduced.
-
-### Figure 3: Variance Regime
-
-![Variance](numerical_analysis/sptb_out/variance_T_logT_loglogT.png)
-
-Polynomial growth F<sub>&lambda;</sub> = O(T log T log log T) confirmed for on-line zeros.
-
-### Convergence to Asymptotic Slope (2&eta;)
-
-| T | &eta; | Empirical slope | Theory (2&eta;) | Rel. Error |
-|---|-------|-----------------|-----------------|------------|
-| 10<sup>4</sup> | 10<sup>-4</sup> | 2.478 &times; 10<sup>-4</sup> | 2 &times; 10<sup>-4</sup> | 23.9% |
-| 2 &times; 10<sup>4</sup> | 10<sup>-4</sup> | 2.078 &times; 10<sup>-4</sup> | 2 &times; 10<sup>-4</sup> | 3.9% |
-| 5 &times; 10<sup>4</sup> | 10<sup>-4</sup> | 2.001 &times; 10<sup>-4</sup> | 2 &times; 10<sup>-4</sup> | **0.03%** |
-
-Monotone convergence demonstrates asymptotic exactness of theoretical predictions.
-
----
-
-## Repository Structure
-```
-SPTB-RiemannHypothesis/
-├── paper_clean/              # Current paper (30 pages)
-│   ├── main.tex              # Main document
-│   ├── main.pdf              # Compiled PDF
-│   ├── parts/
-│   │   ├── part1.tex         # Foundations and Variance Regime
-│   │   ├── part2.tex         # Bias Regime and Detection Theorem
-│   │   ├── part2b_explicit_formula.tex  # Explicit-formula / Turán–Pintz reframe
-│   │   ├── part3.tex         # Empirical Validation
-│   │   └── part4.tex         # Geometric Framework (heuristic)
-│   ├── appendices/
-│   │   ├── appA.tex          # Affine-Projection Constants
-│   │   ├── appB.tex          # Derivative-Variance Constant
-│   │   ├── appC.tex          # Constant-Extraction Methodology
-│   │   └── appD.tex          # Dirichlet L-functions Extension
-│   ├── figs/                 # Figures (8 PNG files)
-│   └── bib/                  # Bibliography
-│       └── references.bib
-├── numerical_analysis/
-│   ├── sptb_analysis.R       # R implementation
-│   └── sptb_out/             # Generated output
-│       ├── variance_table.csv
-│       ├── bias_summary.csv
-│       ├── bias_blocks.csv
-│       └── *.png             # Figures
-├── data/
-│   └── zeros_1.txt           # Odlyzko zero ordinates
-├── archive/
-│   └── paper-legacy-2025-10/ # Earlier paper version (superseded by paper_clean/)
-└── README.md
-```
-
----
-
-## Paper
-
-**Full paper**: [paper_clean/main.pdf](paper_clean/main.pdf) (28 pages)
-
-### Compilation
-```bash
-cd paper_clean
-pdflatex main.tex && pdflatex main.tex && pdflatex main.tex
-```
-Run three times to resolve all cross-references and TOC entries.
-
-### Citation
 ```bibtex
-@article{esfahani2026sptb,
-  title={A Structural Spline-Penalized Tail Bound for {$L$}-Functions},
-  author={Esfahani, Akbar Akbari},
-  journal={arXiv preprint},
-  year={2026},
-  note={GitHub: \url{https://github.com/aakbarie/SPTB-RiemannHypothesis}}
+@misc{akbariesfahani2026spectral,
+  title  = {Spectral Rigidity under Observational Compression: Admissibility, Obstruction and Certified Refinement},
+  author = {Akbari Esfahani, Akbar},
+  year   = {2026},
+  note   = {Research draft v4, 15 December 2026. \url{https://github.com/aakbarie/SPTB-RiemannHypothesis}}
 }
 ```
 
----
-
-## Reproducibility
-
-### Computational Environment
-
-- **Software**: R 4.5.1
-- **Core packages**: `data.table`, `dplyr`, `purrr`, `tidyr`, `readr`, `stringr`
-- **Plotting**: `ggplot2`, `ggrepel`, `scales`
-- **Robust regression**: `MASS` (Huber M-estimator for tail slopes)
-- **Optional**: `Rmpfr` (arbitrary precision for extreme T)
-- **Hardware**: Tested on Apple Silicon (M1/M2) and Intel x86_64
-- **Runtime**: ~2 hours for complete sweep (6 variance + 9 bias scenarios at n_t up to 120,000)
-
-### Data Sources
-
-- **Odlyzko zeros**: [www-odlyzko.dtc.umn.edu/zeta_tables](https://www-odlyzko.dtc.umn.edu/zeta_tables/)
-- **Zero selection**: Ordinates with &gamma; &le; 200 (~80 zeros), weight 2 for conjugate symmetry
-- **All zeros verified**: &beta; = 1/2 to machine precision
-
-### Validation
-
-All results are reproducible:
-```bash
-cd numerical_analysis
-Rscript sptb_analysis.R
-```
-
-Output CSVs and figures appear in `sptb_out/`.
-
----
-
-## Mathematical Framework
-
-### The SPTB Functional
-```
-F_λ(H_σ; T, Δ) = Σ_j [ ∫_{I_j} |H_σ - S_j|² dt + λ ∫_{I_j} |∂_t(H_σ - S_j)|² dt ]
-```
-
-where:
-- `H_σ(t) = Σ_ρ w_ρ |ρ|^{-α} e^{(β-σ)t} cos(γt)` — harmonic field (mean-centered)
-- `S_j` = best local affine fit on block `I_j`
-- `Δ = c_Δ / log T` — block width (`c_Δ = 2π` for variance, adaptive `c_Δ ∈ [2π, 60π]` for bias)
-- `λ = c_λ / (log T)²` — derivative penalty (`c_λ = 1`)
-- `c_der = 1/12` — affine Poincare constant (sufficient; sharp constant is `4π²/Δ²`)
-
-### Detection Theorem
-
-**Theorem** (SPTB Detection):
-
-1. **Variance regime** (&beta; &le; &sigma;):
-   `F_λ = O(T log T log log T)`
-
-2. **Bias regime** (&beta; > &sigma;):
-   `F_λ ≫ e^{2(β-σ)T}`
-
-**Status**: Rigorously proven
-
-### Horocycle Conjecture
-
-If F<sub>&lambda;</sub> / [T(log T)<sup>2</sup>] remains bounded, then all zeros satisfy &beta; &le; &sigma;.
-
-**Status**: Conjectured, with strong numerical evidence and geometric motivation. Not proved.
-
----
-
-## Numerical Parameters
-
-| Parameter | Variance runs | Bias runs |
-|-----------|--------------|-----------|
-| T range | 200 &ndash; 10<sup>4</sup> | 10<sup>4</sup> &ndash; 5&times;10<sup>4</sup> |
-| &eta; values | &mdash; | 10<sup>-4</sup>, 5&times;10<sup>-4</sup>, 10<sup>-3</sup> |
-| &sigma; | 0.50 | 0.50 |
-| c<sub>&Delta;</sub> (&kappa;) | 2&pi; | Adaptive, [2&pi;, 60&pi;] |
-| &lambda; | 1 / (log T)<sup>2</sup> | 1 / (log T)<sup>2</sup> |
-| n<sub>t</sub> (grid points) | 4,000 &ndash; 30,000 | up to 120,000 |
-| Zero source | Odlyzko (~80, &gamma; &le; 200, weight 2) | Odlyzko + synthetic (&beta; > &sigma;, weight 1) |
-| Standardization | Mean-centered | Mean-centered |
-| Quadrature | Trapezoidal | Trapezoidal |
-| Tail slope | &mdash; | Huber-robust regression on last 1/3 of blocks |
-
----
-
-## Code Documentation
-
-### Main Functions (`numerical_analysis/sptb_analysis.R`)
-```r
-# Core computation
-build_H_sigma()              # Construct harmonic field H_σ(t), chunked, MPFR-capable
-blockwise_functionals()      # Compute F_λ with affine projection + central differences
-run_variance_regime()        # Polynomial growth sweep (β ≤ σ)
-run_bias_sweep()             # Exponential growth sweep across (η, T) grid
-run_bias_once()              # Single bias run with adaptive κ
-
-# Utilities
-thin_zeros()                 # Zero selection (head / uniform / gamma threshold)
-inject_offline_zero()        # Add synthetic off-line zero (weight = 1)
-choose_kappa_bias()          # Adaptive block width for bias runs
-kahan_cumsum()               # Compensated summation (reduces floating-point drift)
-fit_affine_block()           # Ridge-regularized least squares on each block
-trapz()                      # Trapezoidal quadrature
-central_diff()               # Central finite differences for derivative term
-```
-
----
-
-## Related Work
-
-| Approach | Core Idea | SPTB Advantage |
-|----------|-----------|----------------|
-| **Connes** (spectral) | RH &hArr; operator positivity | Explicit computability from finite zeros |
-| **Berry-Keating** | Zeros &hArr; eigenvalues of H=xp | Finite-time detection (T &asymp; 10<sup>4</sup>) |
-| **Balazs-Voros** | Zeros &hArr; periodic orbits | Quantitative validation (0.03% precision) |
-| **Li's criterion** | RH &hArr; positivity of &lambda;<sub>n</sub> | Measurable energy functional |
-
----
-
-## Contributing
-
-Contributions are welcome. Areas for extension:
-
-1. **Theoretical**: Prove the Horocycle Conjecture (converse direction)
-2. **Numerical**: Extend to T > 10<sup>6</sup> using MPFR
-3. **Applications**: Test on Dirichlet L-functions, modular forms
-4. **Optimization**: Parallelize across (T, &eta;) grid
-
-Please open an issue or pull request.
-
----
-
 ## License
 
-- **Code**: MIT License
-- **Paper & Data**: CC-BY-SA 4.0
-
-See [LICENSE](LICENSE) for details.
-
----
-
-## Acknowledgments
-
-- **A.M. Odlyzko**: Zero tables (publicly available)
-- **H.L. Montgomery & R.C. Vaughan**: Short-interval mean-value inequality (1974)
-- **Conceptual influences**: A. Connes, M. Berry, J. Keating, N. Balazs, A. Voros
-
----
-
-## Contact
-
-**Akbar Akbari Esfahani**
-akbar.esfahani@thealliance.health
-
-For questions about the paper, code, or data, please open an issue on GitHub.
-
----
-
-## Links
-
-- **Paper (arXiv)**: [Coming soon]
-- **DOI (Zenodo)**: [Coming soon]
-
----
-
-*Last updated: March 2026*
+Code: MIT ([LICENSE](LICENSE)). Papers and data: CC-BY-SA 4.0.
