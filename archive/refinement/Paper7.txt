@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{The Second Cut: Path Dependence and the Emergence of Coarse Geometry in Refinement Systems}
+\author{Akbar Esfahani}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We identify the minimal structural condition under which refinement systems exhibit nontrivial geometric behavior. Building on the witness--cost framework and refinement growth analysis, we prove a sharp phase transition: refinement systems admitting only a single atomic cut are forced to have at most linear growth of cost balls, while systems admitting two independent atomic cuts necessarily contain nontrivial commuting squares (refinement diamonds), non-unique refinement histories, and superlinear growth of cost balls. The resulting geometry is coarse and combinatorial, characterized by refinement growth exponents rather than linear, inner-product, or probabilistic structure. No assumptions of Hilbert space, probability, or physical dynamics are made.
+\end{abstract}
+
+\section{Refinement Systems and Ontic Prohibition}
+
+\begin{definition}[Refinement system]
+A refinement system is a triple
+\[
+\mathcal{R} = (\mathcal{S}, \preceq, \mathcal{A}),
+\]
+where $\mathcal{S}$ is a nonempty set of states, $\preceq$ is a preorder on $\mathcal{S}$, and $\mathcal{A}$ is a monoid of admissible operations acting on $\mathcal{S}$ such that
+\[
+x \preceq y \;\Rightarrow\; a(x) \preceq a(y)
+\quad \text{for all } a \in \mathcal{A}.
+\]
+\end{definition}
+
+\begin{definition}[Ontic Prohibition]
+No admissible refinement may collapse all states of $\mathcal{S}$ into a single observationally indistinguishable equivalence class.
+\end{definition}
+
+\begin{remark}
+Ontic Prohibition is purely structural. It introduces no metric, topology, probability, or dynamics.
+\end{remark}
+
+\section{Cuts and Independence}
+
+\begin{definition}[Cut]
+A cut is a nontrivial equivalence relation $\approx$ on $\mathcal{S}$ such that:
+\begin{enumerate}
+\item (\emph{Observational consistency}) $x \approx y \Rightarrow x \sim y$.
+\item (\emph{Nontriviality}) $|\mathcal{S}/\!\approx| \ge 2$.
+\item (\emph{Stability}) $x \approx y \Rightarrow a(x) \approx a(y)$ for all $a \in \mathcal{A}$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Existence of a cut]
+Ontic Prohibition implies the existence of at least one cut.
+\end{proposition}
+
+\begin{proof}
+If no nontrivial stable equivalence relation existed, then all states would be observationally indistinguishable under admissible refinements, contradicting Ontic Prohibition.
+\end{proof}
+
+\begin{definition}[Independent cuts]
+Two cuts $\approx_1$ and $\approx_2$ are independent if neither refines the other, i.e.,
+\[
+\approx_1 \not\subseteq \approx_2
+\quad \text{and} \quad
+\approx_2 \not\subseteq \approx_1.
+\]
+\end{definition}
+
+\begin{definition}[Atomic cut]
+A cut $\approx$ is atomic if it is minimal among nontrivial cuts under refinement inclusion.
+\end{definition}
+
+\section{Refinement Histories and Witness Cost}
+
+\begin{definition}[Refinement history]
+A refinement history is a finite composition
+\[
+\gamma = a_n \circ \cdots \circ a_1,
+\qquad a_i \in \mathcal{A}.
+\]
+\end{definition}
+
+\begin{definition}[Witness cost]
+A witness cost is a function
+\[
+W : \{\text{refinement histories}\} \to [0,\infty)
+\]
+satisfying:
+\begin{enumerate}
+\item $W(\mathrm{id}) = 0$,
+\item $W(\gamma_2 \circ \gamma_1) \le W(\gamma_1) + W(\gamma_2)$,
+\item $W$ is invariant under refinement reparameterization.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Induced pseudo-metric]
+For $x,y \in \mathcal{S}$, define
+\[
+d_W(x,y) = \inf\{ W(\gamma) : \gamma \text{ is a refinement history from } x \text{ to } y \}.
+\]
+\end{definition}
+
+\section{Single-Cut Systems}
+
+\begin{theorem}[Linear growth under a single atomic cut]
+If $\mathcal{R}$ admits exactly one atomic cut, then for any base state $x_0$ there exists $C>0$ such that
+\[
+|\mathcal{C}_k(x_0)| \le Ck
+\quad \text{for all } k \ge 0.
+\]
+\end{theorem}
+
+\begin{proof}
+With a single atomic cut, every nontrivial refinement strictly reduces the size of the cut equivalence class in a single direction. Any two refinement histories with the same endpoints are equivalent under reparameterization, since no commuting diamonds can exist without a second independent cut. Consequently, refinement histories form a linear order up to equivalence. Each refinement step contributes a nonzero witness cost, so the number of distinct reachable states within cost $k$ grows at most linearly.
+\end{proof}
+
+\section{The Second Cut and Refinement Diamonds}
+
+\begin{theorem}[Existence of refinement diamonds]
+If $\mathcal{R}$ admits two independent atomic cuts, then there exist states
+\[
+x,u,v,y \in \mathcal{S}
+\]
+and admissible refinements forming a commuting square
+\[
+\begin{array}{ccc}
+x & \xrightarrow{a_1} & u \\
+\downarrow a_2 & & \downarrow a_3 \\
+v & \xrightarrow{a_4} & y
+\end{array}
+\]
+such that the refinement histories $a_4 \circ a_2$ and $a_3 \circ a_1$ are distinct and not equivalent under reparameterization.
+\end{theorem}
+
+\begin{proof}
+Independence of the cuts implies the existence of refinements resolving $\approx_1$ without resolving $\approx_2$ and vice versa. Applying these refinements in opposite orders produces distinct intermediate states. Stability ensures both paths admit a common refinement, forming a commuting square. Distinctness follows from atomicity and independence.
+\end{proof}
+
+\begin{corollary}[Path dependence]
+There exist distinct refinement histories with identical endpoints that are not equivalent under refinement reparameterization.
+\end{corollary}
+
+\section{Witness Cost Separation Across Independent Cuts}
+
+\begin{lemma}[Independent contribution lower bound]
+Let $\approx_1$ and $\approx_2$ be independent atomic cuts. Then there exist nonnegative functions
+\[
+d_1,d_2 : \mathcal{S} \times \mathcal{S} \to [0,\infty)
+\]
+such that for all $x,y \in \mathcal{S}$,
+\[
+d_W(x,y) \ge d_1(x,y) + d_2(x,y),
+\]
+with $d_i(x,y) = 0$ whenever $x \approx_i y$.
+\end{lemma}
+
+\begin{proof}
+For each refinement history $\gamma$ from $x$ to $y$, define $W_i(\gamma)$ as the minimal cost incurred by refinements that strictly reduce the $\approx_i$-equivalence class. Independence guarantees that no single refinement reduces both equivalence classes simultaneously. Subadditivity implies
+\[
+W(\gamma) \ge W_1(\gamma) + W_2(\gamma).
+\]
+Define $d_i(x,y) = \inf_\gamma W_i(\gamma)$. Taking infima yields the result.
+\end{proof}
+
+\section{Coarse Geometry and Growth}
+
+\begin{definition}[Cost ball]
+Fix $x_0 \in \mathcal{S}$. The cost ball of radius $k$ is
+\[
+\mathcal{C}_k(x_0) = \{ y \in \mathcal{S} : d_W(x_0,y) \le k \}.
+\]
+\end{definition}
+
+\begin{definition}[Refinement growth exponent]
+If the limit exists, define
+\[
+D_{\mathrm{RGE}} = \lim_{k \to \infty} \frac{\log |\mathcal{C}_k(x_0)|}{\log k}.
+\]
+\end{definition}
+
+\begin{theorem}[Superlinear growth from two cuts]
+If $\mathcal{R}$ admits two independent atomic cuts, then there exists $\epsilon>0$ such that
+\[
+|\mathcal{C}_k(x_0)| = \Omega(k^{1+\epsilon}).
+\]
+\end{theorem}
+
+\begin{proof}
+Refinement diamonds yield binary branching of refinement histories. Lemma 5.1 ensures each branch incurs independent witness cost contributions. Iterating diamonds produces a family of endpoints whose cardinality grows faster than linearly with total cost. Explicit constructions with polynomial growth are provided in \cite{EsfahaniRGE}.
+\end{proof}
+
+\begin{corollary}[Nontrivial coarse geometry]
+Any refinement system with two independent atomic cuts admits intrinsic coarse geometry with $D_{\mathrm{RGE}} > 1$.
+\end{corollary}
+
+\section{Coherence Suppression}
+
+\begin{definition}[Local coherence]
+A refinement system is locally coherent if witness cost is invariant under diamond commutation.
+\end{definition}
+
+\begin{theorem}[Coherence reduces growth]
+Local coherence constraints strictly reduce the refinement growth exponent.
+\end{theorem}
+
+\begin{proof}
+Coherence identifies or penalizes otherwise distinct refinement paths, reducing effective branching and therefore lowering the asymptotic growth rate of cost balls.
+\end{proof}
+
+\section{Scope Clarification}
+
+\begin{remark}
+This work derives no linear structure, inner product, Hilbert space, probability theory, or quantum dynamics. The geometry established here is coarse, combinatorial, and growth-theoretic.
+\end{remark}
+
+\section{Conclusion}
+
+The existence of two independent atomic cuts marks a sharp transition in refinement systems: from linear refinement order to intrinsically geometric structure. Combined with witness cost, this forces nontrivial coarse geometry without analytic or probabilistic assumptions. This isolates the minimal structural breakpoint at which geometry becomes unavoidable.
+
+\begin{thebibliography}{9}
+
+\bibitem{Birkhoff}
+G. Birkhoff,
+\emph{Lattice Theory},
+American Mathematical Society, 1967.
+
+\bibitem{Lawvere}
+F. W. Lawvere,
+Metric spaces, generalized logic, and closed categories,
+\emph{Rendiconti del Seminario Matematico e Fisico di Milano}, 43 (1973).
+
+\bibitem{EsfahaniCutBit}
+A. Esfahani,
+Cut--Bit Capacity in Discrete Refinement Systems,
+2025.
+
+\bibitem{EsfahaniWitness}
+A. Esfahani,
+Witness Functors on Refinement Complexes,
+2025.
+
+\bibitem{EsfahaniRGE}
+A. Esfahani,
+Refinement Growth Exponents in Coherent Refinement Systems,
+2025.
+
+\end{thebibliography}
+
+\end{document}
