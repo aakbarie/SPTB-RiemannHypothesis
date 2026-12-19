@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{Paper III \quad / \quad Quantitative supplement \hfill 15 December 2026\quad}
+\newcommand{\E}{\mathcal E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\begin{document}
+{\LARGE\bfseries Sublinear growth at reciprocal weight\par}
+{\large A quantitative refinement of Paper III v4\par}
+\medskip
+For a discrete spectrum $z$ in $|\Re z|\le M$ with nonzero combined coefficients $a_z$, put
+\[
+ d=\sup(\{0\}\cup\{\Re z\}),\quad f_Y(t)=\sum_{|\Im z|\le Y}a_ze^{zt},
+ \quad f=\lim_{Y\to\infty} f_Y\quad\text{in }L^2_{\rm loc}[0,\infty).
+\]
+Let $X=X(T)$ and $G_X=f_X'$. On disjoint-interior cells $I\subset[0,T]$, with lengths $\ell_I$ and weights $\lambda_I>0$, fit the best affine line $p_I$ to the fixed field $f$. Define
+\[
+ D=\sum_I\lambda_I\|G_X-p_I'\|_{L^2(I)}^2,\qquad
+ F_X=D+\sum_I\|f-p_I\|_{L^2(I)}^2 .
+\]
+Let $W$ minimize the joint cost over all affine lines independently on each cell. Write
+\[
+ \E_d(T)=\begin{cases}T&d=0,\\ e^{2dT}&d>0.\end{cases}
+\]
+\begin{theorem}
+Assume the window and spectral hypotheses of Paper III, Theorem 1. Suppose, for fixed constants $C\ge0$ and $B\ge1$, that
+\[
+ A_k=\sum_{k\le\Im z<k+1}|a_z|\le C\frac{\log(2+|k|)}{1+|k|},
+ \qquad \lambda_I\le B\ell_I^2,\qquad X\ell_I\le B
+\]
+for every bin and, eventually, every observed cell. Then for $S\in\{D,W,F_X\}$,
+\[
+ \boxed{\displaystyle S(T)\ll \E_d(T)\,\frac{\log^2 X}{X},
+ \qquad S(T)=o(\E_d(T)).}
+\]
+For $X\asymp\log T$ the factor is $O((\log\log T)^2/\log T)$. Constants may depend on $d$ and need not remain bounded as $d\downarrow0$.
+\end{theorem}
+\textbf{Reciprocal spectrum.} Set $z=\rho-\sigma$ and $a_z=m(\rho)/|\rho|$ on the support of a multiplicity function $m$ vanishing at zero. Assume the strip and window conditions and a total multiplicity $O(\log(2+|k|))$ in each unit height bin. The bin bound follows since $|\rho|\ge |k|-1$ for $|k|\ge2$ and the finitely many remaining supported points have positive modulus. Conjugation symmetry identifies the exponential field with the cosine field of Section 9. For each score the growth identity and the theorem give
+\[
+ \boxed{S(T)=o(T)\quad\Longleftrightarrow\quad
+   \Re\rho\le\sigma\quad\text{for every supported }\rho.}
+\]
+The implication toward confinement also follows from the earlier polynomial criterion.
+\newpage
+{\LARGE\bfseries Proof of the estimate\par}
+\textbf{1. Energy over the horizon.}
+For a finite subsum $P$ denote its bin masses by $b_k$. The two-interval estimate of Paper III, Section 4, on $[0,1]$ applied to the coefficients $a_z e^{za}$ gives, for $a\ge0$,
+\[
+ \int_a^{a+1}|P(t)|^2\,dt\le C_{M,d}e^{2da}\sum_k b_k^2 .
+\]
+For $d>0$, cover the horizon by unit intervals working backwards from $T$, using $[0,1]$ for the initial remainder. The geometric sum is bounded by a constant times $e^{2dT}$. For $d=0$ the number of intervals is at most $T+1$. In both cases, for $T\ge1$,
+\[
+ \|P\|_{L^2(0,T)}^2\ll_{M,d}\E_d(T)\sum_k b_k^2 .
+\]
+\textbf{2. Frequencies above the cutoff.}
+Each bin occurring in $f_Y-f_X$ for $Y\ge X$ satisfies $1+|k|\ge X$. For $R\ge16$ the shell $R\le1+|k|<2R$ contains at most $5R$ indices, each with $A_k\le 2C\log R/R$. Put $q(R)=\log^2 R/R$. Since $\log(2R)\le(5/4)\log R$, one has $q(2R)\le(4/5)q(R)$. Consequently
+\[
+ \sum_{1+|k|\ge X} A_k^2\le100C^2q(X),\qquad
+ \|f-f_X\|_2^2\ll \E_d(T)q(X).
+\]
+For the second inequality first use finite cuts and then take $Y\to\infty$ in $L^2(0,T)$ with $T$ fixed. This order of limits keeps the value input fixed.
+
+\textbf{3. Retained derivative.}
+For $z$ in bin $k$, $|z|\le(M+1)(1+|k|)$. Each retained bin has $|k|\le X+1$ and derivative mass at most $2(M+1)C\log X$ for $X\ge16$. At most $5X$ such bins occur. Therefore
+\[
+ \|G_X\|_2^2\ll \E_d(T)X\log^2 X .
+\]
+
+\textbf{4. The fit on each cell.}
+Write $I=[a,a+\ell]$. Subtracting the constant $f_X(a)$ from the value input changes only the fitted intercept. By the fundamental theorem of calculus and Cauchy--Schwarz,
+\[
+ \|f_X-f_X(a)\|_{L^2(I)}^2\le\ell^2\|G_X\|_{L^2(I)}^2 .
+\]
+The moment estimate of Paper III, Section 12, applied after this subtraction gives
+\[
+ F_{X,I}\le1256B\|f-f_X\|_{L^2(I)}^2+
+ 1258B\ell^2\|G_X\|_{L^2(I)}^2 .
+\]
+Sum using disjoint interiors and $\ell^2\le B^2/X^2$. Both terms have order at most $\E_d(T)q(X)$. The inequalities $D,W\le F_X$ finish the proof. \hfill$\square$
+\newpage
+{\LARGE\bfseries Scope and verification\par}
+
+\textbf{The exponential prefactor.} For $d>0$ the two conclusions
+\[
+ \lim_{T\to\infty}\frac{\log(1+S(T))}{T}=2d,\qquad
+ \lim_{T\to\infty}\frac{S(T)}{e^{2dT}}=0
+\]
+hold together. In particular, for every fixed $c>0$, eventually $S(T)<ce^{2dT}$. If a positive maximal excess $\Re\rho-\sigma=d$ is attained, the constant-factor lower bound at that exponent in Paper I cannot hold under these hypotheses. This does not rule out lower bounds at strictly smaller exponents. It makes no assertion that an off-line zeta zero exists.
+
+\textbf{Why all cell widths matter.} The following elementary example is a manuscript argument outside the Lean audit. At $\sigma=1/2$, put multiplicity one at $\rho=1/2\pm i$ and zero elsewhere. The reciprocal field is $f(t)=c\cos t$ with $c=2/|1/2+i|$ and $d=0$. Take $h=1/\log T$, $X=1/h$, weights $h^2$ and just two cells
+\[
+ [0,T-h],\qquad [T-h,T].
+\]
+They satisfy (A1)--(A3) and uniform admissibility. The first cell violates the new width bound. On $[0,L]$ with $L=T-h$ the projection of $\cos t$ onto affine lines has squared norm
+\[
+ \frac{\sin^2 L}{L}+\frac{12}{L^3}
+ \left(\frac L2\sin L+\cos L-1\right)^2=O(L^{-1}).
+\]
+The value residual alone is $c^2L/2+O(1)$ on that cell, hence both $F_X$ and $W$ fail to be sublinear. The earlier observation conditions cannot guarantee the improved estimate for all three channels.
+
+\textbf{Lean theorem map.} The project uses Lean 4.19.0 with Mathlib v4.19.0. All names below are in the namespace \texttt{PaperIII}. The hypotheses \texttt{Windows} retain the earlier spectral, count and late-cell conditions. The structure \texttt{FineMesh} adds eventual disjointness of half-open cells and a single constant bounding $\lambda_I/\ell_I^2$ and $X\ell_I$.
+\begin{enumerate}
+\item \texttt{Windows.endpointBound} and \texttt{Windows.normalized} prove the general endpoint estimate and normalized limit for any prescribed local limit.
+\item \texttt{Windows.reciprocalSharp} constructs one field for all channels and combines the quantitative bound, the growth identity and the sublinear criterion.
+\item \texttt{Windows.sublinearIff}, \texttt{Windows.noFixedPrefactor} and \texttt{Windows.logMeshBound} give the separate consequences for any representative.
+\end{enumerate}
+The reciprocal result assumes an abstract multiplicity function and a unit-bin count. No independent sublinear bound for the actual zeta zeros is proved. The argument requires neither a spacing assumption nor a derivative of the infinite field.
+\end{document}

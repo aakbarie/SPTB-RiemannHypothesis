@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Paper III | Phase reversal},pdfauthor={Akbar Akbari Esfahani}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\pagestyle{myheadings}\markright{Paper III \quad / \quad Research supplement \hfill Phase reversal \quad}
+\newcommand{\sect}[1]{\par{\large\bfseries\color{teal}#1}\par}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Rea}{\operatorname{Re}}
+\begin{document}
+{\small\scshape Akbar Akbari Esfahani \hfill 16 December 2026}\par
+{\LARGE\bfseries Why a unit shift cannot explain the quarter bound}\par
+{\large Paper III \enspace $\cdot$ \enspace Multiplicative transport of prime ratios}\par
+\textbf{Question.} The shift $r\mapsto \e r$ reverses $\cos(\pi\log r)$. Can we pair the signed prime contributions at approximately this separation and bound the remaining error absolutely? We show that such a proof fails even with arbitrary splitting of mass. The signed quarter bound remains unresolved.
+
+\sect{1. A test that survives phase reversal}
+For an integer $N\ge9$ take the primes $|\log p-N|\le3\sqrt N$. With $B=\e^{\pi^2}$ set
+\[
+ a_p(x)=\frac{\log p}{2\sqrt{\pi p}}\e^{-(x-\log p)^2/4},\quad
+ \theta_p=\pi(\log p-x),\quad z_p=a_p(x)(1+B\e^{\ii\theta_p}).
+\]
+Write $d_{pq}=\log(p/q)$, $m_{pq}=\log\sqrt{pq}$ and $K_{pq}(x)=\Rea(z_p\overline{z_q})$.
+As in the ratio supplement, retain ordered pairs $\Omega_N(x)$ satisfying
+\[
+ |p-q|>\lfloor\e^{N/3}\rfloor,\qquad d_{pq}^2+4(m_{pq}-x-1)^2<4N+32\log N.
+\]
+For a real function $f$ define $L_x(f)=\sum_{\Omega_N(x)}K_{pq}(x)f(d_{pq})$, with the dependence on $N$ suppressed. The unresolved sum is $R_x=L_x(1)$. Choose
+\[
+ f_0(d)=\cos^2(\pi d),\qquad H_x=L_x(f_0),\qquad J_x=L_x(1-f_0).
+\]
+The test satisfies $f_0(d+1)=f_0(d)$, $0\le f_0\le1$ and $|f_0'|\le\pi$. A pair of equal and opposite masses separated by one unit contributes zero to $H_x$.
+
+\sect{2. The two-sample obstruction}
+\textbf{Theorem (\texttt{shiftBarrier}).} Fix $1/2\le b<1$ and $A>0$. For all sufficiently large $N$,
+\[
+ \boxed{\max\{H_N,H_{N+1/N^2}\}> A\e^{bN}.}
+\]
+The winning sample may depend on $N$. The theorem concerns the full centered kernel on the retained pairs. It allows no fixed exponential saving for this weighted sum uniformly over both nodes.
+
+\textbf{Consequence (\texttt{forcedOpposition}).} Suppose $R_x\le A\e^{N/2}$ at all grid points $x=N+j/N^2$, $0\le j\le\lfloor N^{3/4}\rfloor$. For any fixed $b$ as above and every sufficiently large such $N$, at one of the first two points we must have
+\[
+ H_x>\e^{bN}\qquad\text{and}\qquad J_x<-\e^{bN}.
+\]
+Indeed, apply the theorem with $A+1$ and use $R_x=H_x+J_x$. Both weights are invariant under the proposed shift.
+\newpage
+\sect{3. Proof of the lower bound}
+First include every ordered pair, including the diagonal. Denote this version of $H_x$ by $F_x$. Put $s_p=\sin\theta_p$, $c_p=\cos\theta_p$ and $Z(h)=\sum_p h_pz_p$. Since $\cos(\pi d_{pq})=s_ps_q+c_pc_q$, expansion gives
+\[
+ F_x=|Z(s^2)|^2+|Z(c^2)|^2+2|Z(sc)|^2.
+\]
+The useful projection is
+\[
+ M_x=\Rea Z(s^2)-\operatorname{Im} Z(sc)
+ =\sum_p a_p(x)s_p^2,\qquad M_x^2\le2F_x .
+\]
+The $B$ terms cancel for each individual prime because $s_p^2c_p=s_pc_ps_p$. The positive remainder comes from the constant term of the centered observable. Replacing the kernel by the bare cosine would miss this step.
+
+\sect{4. Why two grid points suffice}
+Write $y=N+N^{-2}$. The two angles for each prime differ by $\pi/N^2$. Using the subtraction formula for sine and the chord bound on $[0,\pi/2]$ gives
+\[
+ 2/N^2\le \sin(\pi/N^2)
+ \le |\sin\theta_p(N)|+|\sin\theta_p(y)|.
+\]
+In particular $1\le N^4(\sin^2\theta_p(N)+\sin^2\theta_p(y))$. The Gaussian weights obey $a_p(N)\le \e\,a_p(y)$ by expanding the squares and using $\log p\ge0$. This compares the same primes at two nodes of a single window.
+
+The previous supplement's \texttt{bigMass} gives $\sum_p |z_p(N)|\ge\e^{N/2}/4$ eventually. It uses the earlier analytic relative error estimate and the higher-power bound. No fixed zero-free strip is assumed. Since $|z_p(N)|\le(1+B)a_p(N)$, with $D=4(1+B)\e$,
+\[
+ \e^{N/2}\le DN^4(M_N+M_y),\qquad
+ \e^N\le4D^2 N^8(F_N+F_y).
+\]
+\sect{5. Returning to the retained pairs}
+The diagonal contributes at most $12((1+B)/(2\sqrt\pi))^2N^3$. The discarded off-diagonal absolute mass is at most $(1+C)\e^{N/2}$ by the previous localization theorem, with $C=36((1+B)/(2\sqrt\pi))^2\e^{3/2}$. Since $0\le f_0\le1$, eventually
+\[
+ \max(H_N,H_y)\ \ge\ \frac{\e^N}{8D^2N^8}-(2+C)\e^{N/2}.
+\]
+For fixed $b<1$, exponential growth of $\e^{(1-b)N}$ dominates $N^8$. This proves the theorem. Lean uses the equivalent contradiction argument via \texttt{bothNodes}, \texttt{probeTail} and \texttt{expWins}.
+\newpage
+\sect{6. Approximate matching with splitting}
+At one grid point, choose any finite list of real positions $u_i,v_i$ and signed weights $w_i$. Allow an unmatched error $E$ such that, for every real test function $|f|\le1$,
+\[
+ \left|L_x(f)-\sum_i w_i\big(f(u_i)-f(v_i)\big)\right|\le E.
+\]
+For a finite signed measure this is a total variation bound on the residual. Repeated endpoints allow splitting, and signed weights allow reversal of orientation. The plan can change with $N$ and $x$. Its cost is
+\[
+ \mathcal C_x=E+\pi\sum_i |w_i|\,|u_i+1-v_i|.
+\]
+This measures the unmatched mass and the absolute mass-weighted error in the intended log displacement. Applying the plan to $f_0$ gives
+\[
+ \begin{aligned}
+ H_x &\le E+\sum_i |w_i|\,|f_0(u_i+1)-f_0(v_i)|\\
+     &\le E+\pi\sum_i |w_i|\,|u_i+1-v_i|=\mathcal C_x.
+ \end{aligned}
+\]
+\textbf{Theorem (\texttt{transportBarrier}).} For each fixed $1/2\le b<1$ and $A>0$, all sufficiently large $N$ have at least one of the first two nodes at which every such plan costs more than $A\e^{bN}$. This follows immediately from Section 2 and \texttt{dualBound}.
+
+\sect{7. Scope of the negative result}
+The proposed matching would control all bounded unit-periodic tests of Lipschitz constant at most $\pi$. The quarter criterion asks for an upper bound only at the constant test, on the full grid for infinitely many horizons. The difference is decisive. The lower bound at $f_0$ permits cancellation against the complementary weight $1-f_0$.
+
+A proof using signed cancellation of displacement errors or a different redistribution need not satisfy this cost condition. The unresolved estimate remains equivalent, through Paper III and \texttt{regionIff}, to $\Rea\rho\le3/4$ for every nontrivial zeta zero. This supplement does not prove or disprove that estimate.
+
+\sect{Verification and sources}
+{\small Five Lean modules extend the previous project. \texttt{Invariant} proves the projection, \texttt{TwoNodes} compares the two samples, \texttt{ProbeTail} removes discarded pairs, \texttt{ShiftBarrier} proves the growth obstruction, and \texttt{Transport} treats approximate matching. The archive contains the axiom report and source for replay.
+
+A. Akbari Esfahani, \emph{Spectral rigidity from finite samples} (Paper III v6) and the Euler, prime-pair and multiplicative-ratio supplements, unpublished drafts, 2026. The analytic foundation incorporates Anthropic, PBC, \href{https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23}{Zeta23}, including its port of \emph{PrimeNumberTheoremAnd}. See the bundled software notices.}
+\newpage
+\sect{8. Does a higher power of the mismatch help?}
+A possible refinement is to keep several signed terms in a Taylor expansion and estimate the remainder by an absolute moment of the displacement. The following result isolates the limitation of this approach.
+
+For a plan as in Section 6 put $\Delta_i=|u_i+1-v_i|$ and impose the mass bound
+\[
+ \sum_i|w_i|\le V_x,\qquad V_x=\sum_{\Omega_N(x)}|K_{pq}(x)|.
+\]
+This accommodates splitting the available signed mass. It excludes plans with arbitrarily large artificial flows. The first-power obstruction in Section 6 did not require this restriction.
+
+\textbf{Theorem (\texttt{higherBarrier}).} Fix a positive integer $m$, a real $1/2\le b<1$ and $A>0$. For all sufficiently large $N$, at one of the first two nodes, every plan satisfying the mass bound obeys
+\[
+ \boxed{E+\sum_i |w_i|\Delta_i^m>A\e^{bN}.}
+\]
+The order $m$ is fixed before the horizon tends to infinity. The threshold for $N$ may depend on $m,b,A$.
+
+\textbf{Proof.} The Gaussian majorant in the ratio supplement, with its nonnegative penalty dropped, and $\sum_p1/p\le3N$ give
+\[
+ V_x\le C N^4\e^N \qquad (x\le N+1)
+\]
+with $C$ as in Section 5. For $r\ge1$ and $z\ge0$, splitting at $z=1/r$ gives $z\le r^{-1}+r^{m-1}z^m$. By the test bound in Section 6,
+\[
+ H_x\le\pi r^{-1} V_x+\pi r^{m-1}
+ \left(E+\sum_i|w_i|\Delta_i^m\right).
+\]
+Suppose the parenthesized quantity is at most $A\e^{bN}$ at both nodes. Choose $c=(1-b)/(2m-1)$ and $r=\e^{2cN}$. Since $N^4\le\e^{cN}$ eventually and $2(m-1)c+b=1-c$, both nodes satisfy
+\[
+ H_x\le\pi(C+A)\e^{(1-c)N}.
+\]
+This contradicts Section 2 at exponent $1-c\in[1/2,1)$.
+
+\textbf{What remains possible.} The theorem rules out making this absolute moment itself small enough, even allowing a fixed multiplicative constant. A large upper bound on a Taylor remainder does not imply a large actual remainder. Signed cancellation within the remainder, extra vanishing factors, and orders growing with $N$ are outside this argument.
+
+{\small The additional Lean modules \texttt{PowerCost} and \texttt{HigherBarrier} use $m=k+1$ for $k\in\mathbb N$. The seven new modules were compiled against the previous project. The combined audit covers 365 named Paper III declarations.}
+\end{document}

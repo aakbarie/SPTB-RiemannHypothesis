@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Paper III | Euler cancellation and the fixed strip problem},pdfauthor={Akbar Akbari Esfahani}}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\pagestyle{myheadings}\markright{Paper III \quad / \quad Research supplement \hfill Euler cancellation \quad}
+\newcommand{\sect}[1]{\par{\large\bfseries\color{teal}#1}\par}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\begin{document}
+{\small\scshape Akbar Akbari Esfahani \hfill 16 December 2026}\par
+{\LARGE\bfseries Euler cancellation and the fixed strip problem}\par
+{\large A supplement to \emph{Spectral rigidity from finite samples}, v6}\par
+\textbf{Result.} Euler's identity removes the main term from the prime-power observation while preserving the exact spectral edge. This gives a finite oscillatory sum whose growth detects the same zeros. A fixed saving for that sum remains open. We prove that taking absolute values term by term cannot supply it.
+
+\sect{1. A finite sum with no pole term}
+Fix $N\ge1$. Use the same integer set $S_N=\{m\ge2:|\log m-N|\le3\sqrt N\}$ throughout the complex shift. Put
+\[
+ a_m(z)=\frac{\Lambda(m)}{2\sqrt{\pi m}}\,\ee^{-(z-\log m)^2/4},
+ \qquad P_N(z)=\ee^{z/2+1/4}-\sum_{m\in S_N}a_m(z).
+\]
+Set $J=2\pi\ii$. Euler's identity $\ee^{\pi\ii}=-1$ gives $\ee^{(x+J)/2+1/4}=-\ee^{x/2+1/4}$. Completing the square gives $a_m(x+J)=a_m(x)\ee^{\pi^2-\pi\ii(x-\log m)}$. Hence for real $x$,
+\[
+\boxed{\displaystyle E_N(x)=P_N(x)+P_N(x+J)
+=-\sum_{m\in S_N}a_m(x)\bigl(1+\ee^{\pi^2-\pi\ii(x-\log m)}\bigr).}
+\]
+The phase depends on $\log m$. The multiplier need not be small. Cancellation must occur between different terms.
+
+\sect{2. The verified identity}
+For a family $F$, write $B_N(F)=\max_{0\le j\le\lfloor N^{3/4}\rfloor}|F_N(N+j/N^2)|$. Put
+$d_\zeta=\sup(\{0\}\cup\{\Re\rho-1/2:\zeta(\rho)=0,\ 0<\Re\rho<1\})$.
+Then
+\[
+ \lim_{N\to\infty}\frac{\log(1+B_N(E))}{N}
+ =d_\zeta
+ =\lim_{N\to\infty}\frac{\log(1+B_N(P))}{N}.
+\]
+For $v=\rho-1/2$ the transformed coefficient is $m(\rho)\ee^{v^2}(1+\ee^{2\pi\ii v})$, with $m(\rho)$ the analytic multiplicity. A vanishing multiplier would force $v\in\tfrac12+\mathbb Z$, impossible because $-1/2<\Re v<1/2$. The proof isolates each fixed mode and therefore needs no common lower bound for these multipliers.
+
+The main Lean theorem is \texttt{PaperIII.Rot.eulerGrowth}. The proof uses \texttt{Rot.cancel} for the pole and \texttt{Rot.survives} for the zeros. The next page justifies the shifted contour formula.
+\newpage
+\sect{3. Why the complex shift is legitimate}
+A real-variable error bound does not automatically extend to $x+2\pi\ii$. We apply the weighted argument principle again with weight
+$H(s)=\exp((s-1/2)^2+(s-1/2)(x+2\pi\ii))$. For $s=\sigma+\ii y$ in $-1\le\sigma\le2$ and $x\ge0$,
+\[
+ |H(s)|\le\exp(9/4+3x/2+2\pi^2)\exp(-y^2/2).
+\]
+This follows from $-y^2-2\pi y\le-y^2/2+2\pi^2$. The horizontal integrals vanish along the same good heights as in Paper III. Both verticals converge absolutely. Complex Gaussian inversion on the right gives the shifted prime sum. On the left the dependence of the norm on $x$ is exactly $\exp(-3x/2)$ times its value at $x=0$.
+
+For each fixed $x$, the rectangle calculation gives the limit of shifted zero sums at those heights. To compare that limit with the cutoff $|\Im v|\le2\sqrt N$, the proof bounds the omitted terms on every larger finite set. For $\gamma=\Im v$ the auxiliary summable weight is $m(\rho)\exp(1/4-\gamma^2/2)$. Beyond the cutoff the remaining exponential factor is bounded by $\exp(4\pi^2)$ for $N\ge400$ and $N\le x\le N+1$, since
+\[
+ -\gamma^2/2-2\pi\gamma+x/2
+ \le -\gamma^2/4+4\pi^2+(N+1)/2\le4\pi^2.
+\]
+The arithmetic tail costs a factor $\exp(\pi^2)$ relative to its real-axis absolute majorant. Adding the shifted and unshifted fields yields a bounded uniform error, sufficient for the finite-sampling theorem.
+
+\sect{4. A moving saving and a fixed target}
+For $F=P,E$ the verified bound is, for suitable constants $K,c>0$ and all sufficiently large $N$,
+\[
+ B_N(F)\le K\exp\left[\left(\frac12-\frac{c}{(\log N)^9}\right)(N+1)\right].
+\]
+This uses the zero-free region in the PrimeNumberTheoremAnd code ported into Zeta23. For $|\gamma|>3$ it excludes $\Re\rho\ge1-A/(\log|\gamma|)^9$ in the open strip. A compact box handles smaller heights. The retained modes satisfy $|\gamma|\le N$ eventually. This is an unconditional spectral estimate, not an independent arithmetic saving of fixed size.
+
+For each fixed $\delta\ge0$ and either $F=P$ or $F=E$, Lean verifies
+\[
+ \bigl(\exists A>0:\ B_N(F)\le A\ee^{\delta N}\ \text{for infinitely many }N\bigr)
+ \iff \bigl(\forall\rho:\ \Re\rho\le1/2+\delta\bigr),
+\]
+where $\rho$ ranges over nontrivial zeros. The forward direction uses the limit. The reverse uses bounded coefficient mass and a bounded approximation error, including at equality. At $\delta=1/4$ this is exactly confinement to $\Re\rho\le3/4$.
+\newpage
+\sect{5. An independent reduction to ordinary primes}
+Let $P_N^{\rm pr}$ keep the pole term and restrict the sum in $P_N$ to primes. For $N\ge9$ and every real $x$, the following bound uses only elementary arithmetic:
+\[
+ |P_N(x)-P_N^{\rm pr}(x)|\le24gN^3,\qquad g=(2\sqrt\pi)^{-1}.
+\]
+Indeed, a contributing composite must be $m=p^k$ with $k\ge2$. Since $\log m\le N+3\sqrt N\le2N$ and $\log p\ge\log2>1/2$, one has $k\le4N$. Also $\Lambda(m)\le2N$, $m^{-1/2}\le1/p$ and the real Gaussian is at most one. Enlarging the base set to all integers from $1$ through $\lfloor\ee^{2N}\rfloor$ gives the bound
+$g(2N)(4N)(1+2N)\le24gN^3$ by harmonic summation.
+
+Consequently every fixed positive exponential threshold is unchanged by dropping higher powers, allowing the constant $A$ to change. The proof in \texttt{Powers.lean} imports arithmetic and harmonic bounds only. This polynomial comparison does not transfer boundedness at $\delta=0$.
+
+\sect{6. Why the triangle inequality fails}
+At the first grid point put
+\[
+ U_N=\sum_{m\in S_N}|a_m(N)+a_m(N+2\pi\ii)|.
+\]
+The reverse triangle inequality gives each summand at least $(\ee^{\pi^2}-1)|a_m(N)|\ge |a_m(N)|$. Hence $\ee^{N/2}\le B_N(P)+U_N$. The moving saving implies $B_N(P)\le\ee^{N/2}/2$ eventually. Thus
+\[
+ U_N\ge\tfrac12\ee^{N/2}> A\ee^{\delta N}
+ \quad\text{eventually for every fixed }A>0,\ \delta<1/2.
+\]
+This excludes termwise absolute majorization. It leaves open estimates exploiting the relative phases of primes. No bound for $B_N(E)$ with fixed $\delta<1/2$ has been proved here.
+
+\sect{7. Verification and sources}
+{\small
+Run \texttt{bash check.sh} in the Lean archive. Start with \texttt{EulerSample.lean} for the growth identity and \texttt{Strip.lean} for the equivalences. The audit lists the axiom dependencies of each named declaration.
+
+A. Akbari Esfahani, \emph{Spectral rigidity from finite samples}, Paper III v6, unpublished research draft, 2026.
+
+Anthropic, PBC, \href{https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23}{\emph{Zeta23}, revision 6bb031d7ecd6}, companion to L. Alp\"oge and R. Furman, \href{https://arxiv.org/abs/2608.13637}{arXiv:2608.13637}. The zero-free lemmas \texttt{ZetaZeroFree} and \texttt{ZetaNoZerosInBox} occur in \texttt{Zeta23.FromPNTPlus.ZetaBounds}, ported from the \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/6a380f0c4658c04a420a9eb00b1ed62a1e3fde01/PrimeNumberTheoremAnd/ZetaBounds.lean}{PrimeNumberTheoremAnd contributors' development}.}
+\end{document}

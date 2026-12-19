@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Paper III | Distinct-prime correlations},pdfauthor={Akbar Akbari Esfahani}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\pagestyle{myheadings}\markright{Paper III \quad / \quad Research supplement \hfill Distinct-prime correlations \quad}
+\newcommand{\sect}[1]{\par{\large\bfseries\color{teal}#1}\par}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Rea}{\operatorname{Re}}
+\begin{document}
+{\small\scshape Akbar Akbari Esfahani \hfill 16 December 2026}\par
+{\LARGE\bfseries Distinct-prime correlations after Euler cancellation}\par
+\textbf{Summary.} The bare cosine correlation of distinct primes has a positive main term. We identify the four terms that must instead cancel and prove a power bound for all nearby pairs by elementary estimates. An independent bound for the remaining signed sum is open in this work.
+
+\sect{1. The raw correlation cannot have a fixed saving}
+For an integer $N\ge1$ take the primes $\mathcal P_N=\{p:|\log p-N|\le3\sqrt N\}$. Put
+\[
+ g=\frac{1}{2\sqrt\pi},\qquad a_p(x)=g\frac{\log p}{\sqrt p}\e^{-(x-\log p)^2/4},
+ \qquad \theta_p(x)=\pi(\log p-x),\quad B=\e^{\pi^2}.
+\]
+All pair sums below are ordered. In particular the two orientations of each pair are included. The Lean theorem \texttt{cosineLimit} proves
+\[
+ \boxed{\displaystyle
+ \lim_{N\to\infty}\e^{-N}\!
+ \sum_{\substack{p,q\in\mathcal P_N\\p\ne q}}
+ a_p(N)a_q(N)\cos\bigl(\pi\log(p/q)\bigr)=\e^{1/2-2\pi^2}.}
+\]
+This positive constant is small enough to be easy to miss. For every fixed $\delta<1/2$ and $A>0$, the raw sum eventually exceeds $A\e^{2\delta N}$, by \texttt{rawFails}.
+
+\textbf{Proof.} Write $R_p=B a_p\e^{\ii\theta_p}$. In the Euler supplement the shifted pole equals $-\e^{x/2+1/4}$. At $x=N$, subtracting the Euler observation from the original observation gives the pole plus the sum of $R_m$ over prime powers. Both observations are $o(\e^{N/2})$ by the previous moving bound. Dropping higher powers costs $O(BN^3)$. Hence
+\[
+ \e^{-N/2}\left|\sum_{p\in\mathcal P_N} R_p(N)\right|\longrightarrow\e^{1/4}.
+\]
+The diagonal of the squared norm is $O(B^2N^3)$ by Section 2. The off-diagonal is $B^2$ times the displayed cosine sum. Subtract the diagonal and divide by $B^2\e^N$. This proof uses the earlier shrinking zero-free region. It requires no fixed strip.
+
+\sect{2. The independent diagonal estimate}
+For $N\ge9$, $\log p\le2N$ on $\mathcal P_N$. Thus for any $|f_p(x)|\le D a_p(x)$,
+\[
+ \sum_p |f_p(x)|^2\le 4D^2g^2 N^2\sum_{m\le\e^{2N}}\frac1m
+ \le 12(Dg)^2N^3.
+\]
+The estimate is uniform in real $x$. Primality is used only to restrict the summation.
+\newpage
+\sect{3. The signed correlation that matters}
+Define $z_p(x)=a_p(x)+R_p(x)$ and $K_{pq}(x)=\Rea(z_p(x)\overline{z_q(x)})$. Expanding the real part gives
+\[
+ K_{pq}=a_pa_q\bigl[1+B\cos\theta_p+B\cos\theta_q+
+ B^2\cos(\theta_p-\theta_q)\bigr].
+\]
+The constant and the two single-phase terms are essential. The exact identity is
+\[
+ \left|\sum_p z_p(x)\right|^2=\sum_p |z_p(x)|^2+
+ \sum_{p\ne q}K_{pq}(x).
+\]
+For the diagonal use $D=1+B$ in Section 2. The sum over prime powers with exponent at least two costs at most $24(1+B)gN^3$ before squaring, by positivity of the unshifted weights and the elementary estimate in the Euler supplement.
+
+\sect{4. An independent power bound for nearby pairs}
+For any integer $r\ge0$, the inequality $2|K_{pq}|\le |z_p|^2+|z_q|^2$ and the symmetry of the neighborhood give
+\[
+ \sum_{\substack{p\ne q\\ |p-q|\le r}}|K_{pq}(x)|
+ \le (2r+1)\sum_p|z_p(x)|^2
+ \le (2r+1)\,12((1+B)g)^2N^3.
+\]
+Indeed, each row contains at most $2r+1$ integers. If $0\le\beta<2\delta$, take $r=\lfloor\e^{\beta N}\rfloor$. The last expression is eventually at most $\e^{2\delta N}$, uniformly in $x$. This result uses no zero-free region. It holds even after taking absolute values. It handles a restricted range of differences and supplies no cancellation for widely separated primes.
+
+\sect{5. The remaining estimate at a fixed exponent}
+Take $\delta=1/4$ and $\beta=1/3$. The preceding estimates leave the following task. Find one $A>0$ and arbitrarily large integers $N$ for which
+\[
+ \boxed{\displaystyle
+ \max_{0\le j\le\lfloor N^{3/4}\rfloor}
+ \sum_{\substack{p,q\in\mathcal P_N\\|p-q|>\lfloor\e^{N/3}\rfloor}}
+ K_{pq}(N+j/N^2)\ \le A\e^{N/2}.}
+\]
+The sum is signed. An upper bound suffices. Adding the nearby pairs and diagonal, then taking the square root, yields the amplitude exponent $1/4$. The reverse follows by subtracting the diagonal and bounding the nearby pairs. Polynomial errors can be absorbed into the constant. By the finite sampling theorem this inequality is equivalent to $\Rea\rho\le3/4$ for every nontrivial zeta zero. The equivalence is verified. Neither side of it is established here.
+\newpage
+\sect{6. What is independently verified}
+The code uses the namespace \texttt{PaperIII.Pair}. Its arithmetic modules can be checked separately from the spectral argument. All limits use exact real or complex arithmetic.
+
+\textbf{Arithmetic only.} \texttt{PairCore.lean} proves the diagonal estimate and the ordered-pair energy identity. \texttt{Cosine.lean} proves the raw and corrected trigonometric expansions. \texttt{Near.lean} proves \texttt{nearSaving} for every $0\le\beta<2\delta$. These modules import the elementary prime-power estimates without using a zeta zero count or a contour shift.
+
+\textbf{Using Paper III.} \texttt{PairReduce.lean} removes higher powers, compares the corrected correlation with the sampled maximum, and proves \texttt{pairIff}. \texttt{RawPhase.lean} and \texttt{Correlation.lean} give the nonzero limit in Section 1. \texttt{Far.lean} proves \texttt{farIff} for the full range $0\le\beta<2\delta$, and \texttt{quarterFar} specializes it to Section 5. The Lean convention for a sample bound allows a fixed multiplicative constant and requires all grid points at the same infinitely many horizons.
+
+\sect{7. A separate external implication}
+OpenAI's quasi-Riemann hypothesis development [3] reports a theorem excluding zeros of the Riemann zeta function in $\Rea s>7/8$. Taking this result as an input gives
+\[
+  \delta=7/8-1/2=3/8,\qquad B_N(P),\ B_N(E)\ll \e^{3N/8}
+\]
+along unbounded sequences, with $P$ and $E$ as in the Euler supplement. This also gives the corresponding signed pair estimate at exponent $3/4$. The direction of inference is from zero exclusion to prime sums. It does not supply the independent arithmetic estimate sought in Section 5.
+
+The theorem \texttt{fromSevenEighths} takes the precise external nonvanishing statement as an explicit argument. The upstream solution source was inspected at revision \texttt{d8a83e95f278}. It targets Lean 4.34.1. The present archive uses Lean 4.33.0-rc2 and does not import or recheck that external proof. A clean axiom report for the implication does not discharge its premise.
+
+\sect{8. Reproduction and sources}
+Run \texttt{bash check.sh} from the extracted archive. The audit checks 272 named declarations, including those of the two earlier projects. The permitted dependencies are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Statements with explicit hypotheses retain them.
+
+{\small
+[1] A. Akbari Esfahani, \emph{Spectral rigidity from finite samples}, Paper III v6, and \emph{Euler cancellation and the fixed strip problem}, research drafts, 2026.
+
+[2] Anthropic, PBC, \href{https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23}{Zeta23}, including the port of \emph{PrimeNumberTheoremAnd}. See the earlier supplement and the software notices for attribution.
+
+[3] OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/003.md}{\emph{The quasi-Riemann hypothesis}, formalization scope} and \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean}{Lean solution module}, 2026.}
+\end{document}

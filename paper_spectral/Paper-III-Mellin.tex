@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Paper III | Mellin modes},pdfauthor={Akbar Akbari Esfahani}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\pagestyle{myheadings}\markright{Paper III \quad / \quad Research supplement \hfill Mellin modes \quad}
+\newcommand{\sect}[1]{\par{\large\bfseries\color{teal}#1}\par}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Rea}{\operatorname{Re}}
+\begin{document}
+{\small\scshape Akbar Akbari Esfahani \hfill 16 December 2026}\par
+{\LARGE\bfseries Signed cancellation in the prime-pair sum}\par
+{\large Paper III \enspace $\cdot$ \enspace Mellin modes and finite logarithmic moments}\par
+\textbf{Outcome.} We prove a signed saving faster than every inverse power of the horizon, relative to $\e^N$. We also reduce the fixed quarter estimate to a quadratic form in $o(N)$ log-prime moments. The latter estimate remains open in this work.
+
+\sect{1. Which frequencies cancel?}
+Take the primes $\mathcal P_N=\{p:|\log p-N|\le3\sqrt N\}$ and put $y_p=\log p-x$,
+\[
+ a_p=\frac{\log p}{2\sqrt{\pi p}}\e^{-y_p^2/4},\qquad
+ B=\e^{\pi^2},\qquad z_p=a_p(1+B\e^{\ii\pi y_p}),\qquad
+ K_{pq}=\Rea(z_p\overline{z_q}).
+\]
+The finite Mellin transform here is the Fourier transform of the weighted atoms in the log coordinate. With $w$ real, define
+\[
+ F(w)=\sum_p a_p\e^{\ii w y_p},\qquad
+ E(w)=\left|\sum_p z_p\cos(wy_p)\right|^2+
+      \left|\sum_p z_p\sin(wy_p)\right|^2.
+\]
+In particular $E(0)=|F(0)+BF(\pi)|^2$. For $d=\log(p/q)$, sum $K_{pq}$ with weights $\cos^2(\pi d)$ and $\sin^2(\pi d)$ over all ordered pairs, diagonal included. Denote these sums by $H^*$ and $J^*$. The two real quadratic forms satisfy
+\[
+ \boxed{2H^*=E(0)+E(2\pi),\qquad 2J^*=E(0)-E(2\pi).}
+\]
+Indeed $E(w)=\sum_{p,q} K_{pq}\cos(wd)$ by cosine subtraction. The double-angle identities give both formulas. The entire $2\pi$ mode cancels on addition. The remaining zero mode of the centered observable still involves the two prime frequencies $0$ and $\pi$.
+
+\sect{2. Passing to the retained far pairs}
+For $m=(\log p+\log q)/2$, retain pairs with
+\[
+ |p-q|>\lfloor\e^{N/3}\rfloor,\qquad d^2+4(m-x-1)^2<4N+32\log N.
+\]
+Write $H,J$ for the restricted sums and $R=H+J$. The ratio supplement's bounds on the omitted pairs and diagonal give, eventually for all $x\le N+1$,
+\[
+ |R-E(0)|\le (2+C)\e^{N/2},\qquad
+ C=36\left(\frac{1+B}{2\sqrt\pi}\right)^2\e^{3/2}.
+\]
+Thus controlling the $2\pi$ mode alone cannot settle the quarter bound. Lean verifies these steps in \texttt{Modes}, including \texttt{exactSigned} and \texttt{retainedError}.
+\newpage
+\sect{3. A signed estimate over the full grid}
+Write $x_j=N+j/N^2$ for $0\le j\le\lfloor N^{3/4}\rfloor$. The Lean theorem \texttt{signedSaving} gives, for every fixed nonnegative integer $k$,
+\[
+ \boxed{\displaystyle\max_j |H(x_j)+J(x_j)|=o\left(\frac{\e^N}{N^k}\right).}
+\]
+More explicitly, for every $A>0$, eventually $A N^k|R(x_j)|\le\e^N$ at every grid point. This is an unconditional consequence of the earlier shrinking zero-free region. It is not an independent arithmetic proof of a fixed exponent.
+
+\textbf{Proof.} The earlier \texttt{eulerMoving} bound for the prime-power Euler observable is uniform on this grid and has the form
+\[
+ K\exp\!\left[\left(\frac12-\frac{c}{(\log N)^9}\right)(N+1)\right],\qquad K,c>0 .
+\]
+Multiplying by $A N^k$ still gives at most $\e^{N/2}$ eventually, since $(\log N)^{10}/(N+1)\to0$. The difference from the negative centered prime sum is bounded by a polynomial from the higher powers. The proof uses the weaker eventual bound $\e^{N/4}$ for this difference. Therefore for every $A,k$ one has $A N^k |\sum_p z_p|\le\e^{N/2}$ eventually at every node. Taking the product with the estimate for $A=1,k=0$ and absorbing the omitted terms proves the claim.
+
+\sect{4. Relative balance between the components}
+The previous two-node argument gives a quantitative lower bound. Let $D=4(1+B)\e$. For all sufficiently large $N$, one of $j=0,1$ satisfies
+\[
+ H(x_j)\ge \frac{\e^N}{16D^2 N^8}.
+\]
+This follows from $\e^N\le4D^2N^8(H^*(x_0)+H^*(x_1))$ after subtracting the discarded mass. Apply Section 3 with $k+8$ to obtain, at a node satisfying this lower bound,
+\[
+ \left|1+\frac{J(x_j)}{H(x_j)}\right|\le\frac{1}{A N^k}
+\]
+for each fixed $A>0,k\ge0$ and all sufficiently large $N$. Lean proves the corresponding product inequalities in \texttt{bigChannel} and \texttt{relativeSaving}. No assertion is made that the same index wins for all horizons.
+
+\textbf{Gap in scale.} For a fixed quarter estimate we need $R(x_j)\le A\e^{N/2}$ simultaneously across the grid on infinitely many integer horizons. Even the function $\e^{N-\sqrt N}$ satisfies every saving in Section 3 and exceeds every fixed multiple of $\e^{N/2}$ eventually. This illustrates the logical gap without making a prediction for the primes.
+\newpage
+\sect{5. Removing the oscillatory exponential}
+Set $u_p=\ii\pi y_p$ and $v=\ii\pi-\pi^2$, so $B\e^v=-1$. For $N\ge16384$ take
+\[
+ r=\sqrt N/64,\qquad L=\left\lceil\frac{4N}{\log r}\right\rceil,\quad
+ C_k=\frac{B}{k!}\sum_p a_p(u_p^k-v^k),\quad P=\sum_{0\le k<L} C_k .
+\]
+Here $C_0=0$. The $C_k$ are computable from real weighted powers of $\log p-x$ and the total mass. The reference $v$ is a fixed complex constant. Its powers are not Gaussian moments. Lean proves $L/N\to0$ and, eventually, uniformly for $N\le x\le N+1$,
+\[
+ \boxed{\left|\sum_p z_p-P\right|\le\e^{-N}.}
+\]
+\textbf{Proof.} For either $z=u_p$ or $z=v$, $|z|\le32\sqrt N$, $r|z|\le N$, and $L\log r\ge4N$. In particular $|z|/(L+1)\le1/2$. Bounding the tail by a geometric series gives
+\[
+ \left|\e^z-\sum_{k<L}z^k/k!\right|
+ \le 2|z|^L/L!\le 2r^{-L}\e^{r|z|}\le2\e^{-3N}.
+\]
+Use $z_p=B a_p(\e^{u_p}-\e^v)$ and $B a_p\le2|z_p|$. The elementary weight estimate $\sum_p |z_p|\le 6(1+B)N^2\e^N/(2\sqrt\pi)$ absorbs the prefactor. Hence $|E(0)-|P|^2|=O(N^2)$ by the difference of squares. These estimates use no zero-free region.
+
+\sect{6. The remaining quadratic form}
+Combining Sections 2 and 5 gives $|R-|P|^2|\le(3+C)\e^{N/2}$ eventually throughout the sampling interval. The theorem \texttt{momentsIff} proves that $|P|^2\le A\e^{N/2}$ on the entire grid for infinitely many integer $N$, for some fixed $A>0$, is equivalent to $\Rea\rho\le3/4$ for every nontrivial zeta zero.
+
+The first coefficient has $\Rea C_1=B\pi^2\sum_p a_p$. By the earlier analytic mass bound, $\sum_{k<L}|C_k|\ge |C_1|\ge\e^{N/2}$ eventually at $x=N$. Thus estimating terms separately fails for this particular expansion. The signed cross terms in $|P|^2$ remain essential.
+
+{\small\textbf{Sources and verification.} A. Akbari Esfahani, \emph{Spectral rigidity from finite samples} (Paper III v6) and the Euler, prime-pair, ratio and phase-reversal supplements, unpublished drafts, 2026. The analytic foundation uses Anthropic, PBC, \href{https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23}{Zeta23}, including the port of \emph{PrimeNumberTheoremAnd}. The archive includes seven new Lean modules, build logs, notices and a declaration audit.}
+\end{document}

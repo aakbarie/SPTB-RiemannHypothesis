@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{myheadings}
+\markright{Paper III \quad / \quad Zeta specialization \hfill 15 December 2026\quad}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+{\LARGE\bfseries A finite derivative test for the zeta zeros\par}
+{\large An adaptive cutoff at reciprocal weight, $\sigma=1/2$\par}
+\medskip
+\textbf{Result.} The finite test below is equivalent to Mathlib's Riemann hypothesis. Its proof uses the actual Riemann zeta function and analytic orders of vanishing. The estimate needed to deduce RH remains open.
+
+\textbf{Spectrum.} Let $\rho$ range over distinct nontrivial zeros, excluding the pole and the negative even integers. Put $m(\rho)=\operatorname{ord}_{\rho}\zeta$, $v=\rho-1/2$ and $A(v)=m(\rho)/|\rho|$. For integers $n\ge0$ write
+\[
+ V_n=\{v\ne0: |\Im v|\le n\},\qquad M_n=\sum_{v\in V_n}|v A(v)|.
+\]
+Only supported modes enter $V_n$. The zero mode contributes nothing to a derivative. Each set is finite by compactness, the strip bound and isolation of zeros of the entire function $s(1-s)\Lambda_0(s)-1$, where $\Lambda_0$ is Mathlib's pole-subtracted completed zeta function.
+
+\textbf{Cutoff.} Write $L=\log T$. For sufficiently large $T$, take
+\[
+ n(T)=\max\{0\le n\le\lfloor L\rfloor: |V_n|\le L,\ M_n\le L\}.
+\]
+Each fixed $n$ eventually qualifies, so $n(T)\to\infty$. The cutoff can grow more slowly than $L$. It uses the zeros themselves and is a mathematical definition, not an algorithm for certifying a complete zero list.
+
+\textbf{Observation.} Define a finite derivative sum and its unweighted energy by
+\[
+ g_T(x)=\sum_{v\in V_{n(T)}}v A(v)\e^{vx},\qquad
+ E(T)=\int_{T-1/L}^T |g_T(x)|^2\,dx.
+\]
+\vspace{-4pt}
+\[
+ \boxed{\quad\RH\quad\Longleftrightarrow\quad
+ \forall R\ \exists T\ge R,\quad E(T)\le\log T.\quad}
+\]
+Under RH this holds for every sufficiently large $T$. If RH fails, some $c>0$ satisfies $E(T)\ge L^2(\e^{cT}-1)$ for every sufficiently large $T$.
+
+\textbf{Scope.} The test requires one short interval at each selected horizon. It uses the penalty channel with zero value input. The earlier mixed observation uses a fixed local $L^2$ field for the value fit. The two scores differ, and the finite test avoids the convergence and counting hypotheses needed to construct that field.
+\newpage
+{\LARGE\bfseries Proof and formal coverage\par}
+\textbf{1. Reflection.} The analytic order is finite away from the pole because $\zeta(0)=-1/2$ and the punctured plane is connected. For a nontrivial zero $s$, the completed functional equation gives a zero at $1-s$. The gamma factor has no zero at $s$ under the exclusions above. Nonvanishing for $\Re s\ge1$ and reflection put both zeros in the open strip. Thus confinement to $\Re s\le1/2$ implies equality throughout.
+
+\textbf{2. Upper estimate.} For $T$ large enough that $T-1/L\ge0$, if every retained $v$ satisfies $\Re v\le d$ with $d\ge0$, then
+\[
+ |g_T(x)|\le M_{n(T)}\e^{dT}\le L\e^{dT},
+ \qquad E(T)\le L\e^{2dT}.
+\]
+Under RH, $d=0$ works. Unconditionally the strip gives $d=1/2$.
+
+\textbf{3. Converse.} Use the single block $[T-1/L,T]$ with weight $L^{-2}$ and scale $T$. The cardinality and height bounds give the required count budget, since $L\log(2+2L)/T\to0$. With the value input zero the fitted slope vanishes, so the exact penalty is $E(T)/L^2$. If RH fails, reflection supplies a fixed $w$ with $\Re w>0$. It is eventually retained. Paper III's isolation estimate (\texttt{lowerRate}) with $\varepsilon=\Re w$ yields
+\[
+ \frac{\log(1+E(T)/L^2)}{T}\ge\Re w>0
+\]
+eventually. This contradicts $E(T)\le L$ at arbitrarily large horizons. No uniform separation of the whole zero set is required.
+
+\textbf{Lean map.} All names are in \texttt{PaperIII}. The statement \texttt{zetaSparse} has no hypotheses. Its right side is Mathlib's \texttt{RiemannHypothesis}.
+\begin{enumerate}
+\item \texttt{ZetaSupport} defines analytic multiplicities and proves reflection and \texttt{zetaHalf}. \texttt{ZetaCuts} proves local finiteness and cutoff growth.
+\item \texttt{ZetaGrid} proves \texttt{zWindows} and \texttt{zMesh} for the explicit grid.
+\item \texttt{ZetaTest} proves \texttt{zTestUpper}, \texttt{zOffLine}, \texttt{zetaSparse} and \texttt{zetaMixed}. The last constructs the mixed field and identifies sublinearity with RH for each channel assuming a logarithmic unit-bin multiplicity bound.
+\item \texttt{ZetaEnvelope} proves \texttt{finiteEnvelope} and \texttt{stripEnvelope}. It also proves the sparse subexponential equivalence on the next page as \texttt{zetaSubexp}.
+\end{enumerate}
+\newpage
+{\LARGE\bfseries How far unconditional bounds reach\par}
+\textit{The zero-free region application below is outside the Lean proof.}
+
+Mossinghoff, Trudgian and Yang [1] exclude zeros at height $|\gamma|\ge3$ in
+\[
+ \beta\ge1-\frac{1}{55.241(\log|\gamma|)^{2/3}
+                  (\log\log|\gamma|)^{1/3}}.
+\]
+Put $b(L)=1/[55.241(\log L)^{2/3}(\log\log L)^{1/3}]$. As $n(T)\le L$, all retained zeros of height at least three have $\beta\le1-b(L)$ eventually. The finitely many lower ones obey the same bound for large $L$ by the strict strip and $b(L)\to0$. Taking $d=1/2-b(L)$ in the finite estimate gives
+\[
+ \boxed{\ E(T)\le L\exp\big((1-2b(L))T\big)\quad(T\text{ sufficiently large}).\ }
+\]
+This improves the crude strip estimate by a factor tending to zero. Its upper exponential rate still tends to one. The required rate along an unbounded sequence is zero.
+
+\textbf{What a cancellation argument must overcome.} For any fixed positive excess $a$, the lower bound in the proof forces growth at rate at least $a$ once its mode is retained, even on the selected short intervals. Density bounds allowing a single exception cannot suffice on their own. Changing phases or choosing a sparse sequence of horizons cannot conceal such a mode under this schedule.
+
+\textbf{A weaker target of equal logical strength.} A sufficient objective is
+\[
+ \forall\varepsilon>0,\quad\forall R,\quad\exists T\ge R,
+ \qquad E(T)\le\e^{\varepsilon T}.
+\]
+Indeed, if RH fails choose $\varepsilon=c/2$ in the preceding lower bound. Conversely RH gives the much stronger eventual logarithmic bound. The task is to obtain the sparse upper estimate by an independent arithmetic argument. The test itself does not supply one.
+
+\medskip
+\textbf{Reference}\par
+[1] M. J. Mossinghoff, T. S. Trudgian and A. Yang, \emph{Explicit zero-free regions for the Riemann zeta-function}, arXiv:2212.06867, abstract.
+\newpage
+{\LARGE\bfseries A finite test using prime powers\par}
+\textit{Manuscript argument. Lean verifies the finite sampling inequality used on the next page. The explicit formula and its application here remain outside Lean.}
+
+Set $K(y)=\e^{-y^2/4}/(2\sqrt\pi)$. For an integer $N$ tending to infinity let
+\[
+ x_j=N+j/N^2,\qquad 0\le j\le\lfloor N^{3/4}\rfloor,\qquad
+ P_N(x)=\e^{x/2+1/4}-
+ \sum_{\substack{n\ge2\\|\log n-N|\le 3\sqrt N}}
+ \frac{\Lambda(n)}{\sqrt n} K(x-\log n),
+\]
+where $\Lambda(p^k)=\log p$ for prime powers and vanishes otherwise. Write $B_N=\max_j |P_N(x_j)|$. This definition uses no zero data. With
+$d=\sup(\{0\}\cup\{\Re\rho-1/2\})$, we claim
+\[
+ \boxed{\displaystyle \lim_{N\to\infty}\frac{\log(1+B_N)}N=d.}
+\]
+In particular, it suffices to prove $B_N\le\e^{\varepsilon N}$ infinitely often for each $\varepsilon>0$. The cutoff and the coefficients here differ from those of the reciprocal derivative test. Both detect the same rightmost excess.
+
+\textbf{Explicit formula.} Integrate
+\[
+ -\frac{\zeta'}{\zeta}(s)\exp\big((s-1/2)^2+(s-1/2)x\big)
+\]
+on $\Re s=2$ with measure $ds/(2\pi i)$. Absolute convergence permits termwise Gaussian inversion, giving the unrestricted prime-power sum. Shift to $\Re s=-1$. The pole contributes $\e^{x/2+1/4}$ and each nontrivial zero contributes $-m(\rho)\e^{v^2+vx}$, $v=\rho-1/2$. No trivial zeros are crossed. The new integral is $O(\e^{-3x/2})$ by the functional equation, Stirling's formula and absolute convergence on $\Re s=2$.
+
+For clarity, take the horizontal sides at heights $\pm H$ with $H\in[k,k+1]$ at distance $\gg1/\log k$ from every zero ordinate. These heights exist by the local $O(\log k)$ count. The local partial fraction formula for $\zeta'/\zeta$ then gives $O(\log^2 k)$ across the strip [2]. The factor $\e^{-H^2}$ makes the horizontal integrals vanish at fixed $x$. This argument is independent of RH.
+\newpage
+{\LARGE\bfseries Truncation, isolation and the missing bound\par}
+\textbf{Uniform tails.} For $N\le x\le N+1$ the prime-power tails are $O(\e^{-N})$ for large $N$. Indeed, grouping $\log n$ into unit intervals $[k,k+1)$ bounds each tail group by
+\[
+ O\left((k+1)\exp\left(k/2-
+ \max(0,|k-N|-1)^2/4\right)\right).
+\]
+Only $|k-N|\ge3\sqrt N-1$ occur. The initial exponent is at most $-7N/4+O(\sqrt N)$, then decreases by at least a constant times $\sqrt N$ per outward step. Similarly, $\Re(v^2)\le1/4-(\Im v)^2$ and the local count bound give a tail $\ll\e^{-N}$ for $|\Im v|>2\sqrt N$, by summing unit bins from $\lfloor2\sqrt N\rfloor$. Thus uniformly
+\[
+ P_N(x)=F_N(x)+O(\e^{-N}),\quad F_N(x)=\sum_{v\in S_N}b_v\e^{vx},
+ \qquad b_v=m(\rho)\e^{v^2},
+\]
+where $S_N$ consists of all distinct shifted zeros up to height $2\sqrt N$ in absolute value. Since $\sum |b_v|<\infty$, the upper rate is at most $d$.
+
+\textbf{Lower rate.} Fix a supported $w$ with $\Re w>0$. Its distance to every other mode is at least some fixed $\delta>0$ by isolation. Eventually $w\in S_N$, $8|v|\le N$ throughout $S_N$, and $q=|S_N|-1=O(\sqrt N\log N)\le\lfloor N^{3/4}\rfloor$. The Lean lemma \texttt{PaperIII.sampleIsolation} gives
+\[
+ |b_w|\left(\frac{\delta}{4N^2}\right)^q\e^{N\Re w}
+ \le 3^q\max_{0\le j\le q}|F_N(x_j)|
+ \le 3^q(B_N+O(\e^{-N})).
+\]
+It applies successive operators $f(x+N^{-2})-\e^{v/N^2}f(x)$ to eliminate competitors. Since $q\log N=o(N)$ the lower rate is at least $\Re w$. Taking the supremum, with the trivial nonnegative lower rate if $d=0$, proves the claim.
+
+\textbf{Remaining problem.} Direct absolute estimates allow $B_N$ of order $\e^{N/2}$ up to polynomial factors. The desired bound asks for relative error $\ll\e^{-(1/2-\varepsilon)N}$ on every sample of infinitely many blocks. The formula transfers this requirement to prime powers without proving it.
+
+[2] Y.-T. Siu, \emph{Approximate Formula for Logarithmic Derivative of Riemann Zeta Function}, Harvard Math 213b, Spring 2005, course notes on Borel--Carath\'eodory.
+\end{document}

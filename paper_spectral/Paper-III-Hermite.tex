@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Paper III | Hermite moments},pdfauthor={Akbar Akbari Esfahani}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\pagestyle{myheadings}\markright{Paper III \quad / \quad Research supplement \hfill Hermite moments \quad}
+\newcommand{\sect}[1]{\par{\large\bfseries\color{teal}#1}\par}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Rea}{\operatorname{Re}}
+\begin{document}
+{\small\scshape Akbar Akbari Esfahani \hfill 16 December 2026}\par
+{\LARGE\bfseries Gaussian centering of the prime observable}\par
+{\large Paper III \enspace $\cdot$ \enspace A Hermite expansion and a first-moment bound}\par
+\textbf{Result.} Gaussian centering removes the large first coefficient of the previous Mellin expansion. An elementary truncation argument gives exponentially small error. A separate argument using a shrinking zero-free region controls the first Hermite moment. The fixed quarter bound remains open in this work.
+
+\sect{1. The Gaussian reference}
+Use the primes $\mathcal P_N=\{p:|\log p-N|\le 3\sqrt N\}$ and write
+\[
+ y_p=\log p-x-1,\quad a_p(x)=\frac{\log p}{2\sqrt{\pi p}}\e^{-(x-\log p)^2/4},
+ \qquad B=\e^{\pi^2}.
+\]
+Completing the square gives
+\[
+ a_p(x)=\frac{\log p}{p}\,\e^{x/2+1/4}\frac{\e^{-y_p^2/4}}{2\sqrt\pi}.
+\]
+Replacing the measure $\sum_p(\log p)/p\,\delta_{\log p}$ by Lebesgue measure suggests the full Gaussian reference of mean zero and variance two in $y$. This motivates the basis. No such replacement is made in the estimates.
+
+Use the normalized Hermite coefficients
+\[
+ h_k(y)=\sum_{a+2b=k}\frac{(-1)^b y^a}{a!\,b!},\qquad
+ \sum_{k\ge0}h_k(y)z^k=\e^{zy-z^2}.
+\]
+These are $2^{k/2}\operatorname{He}_k(y/\sqrt2)/k!$ in the probabilists' convention. For the Gaussian reference, completing the square gives $\mathbb E[\e^{zY-z^2}]=1$ for real $z$. Thus every positive-degree coefficient has zero reference mean. This continuous interpretation is explanatory. Lean uses the explicit finite coefficients and the product of exponential series.
+
+\sect{2. Exact removal of the constant}
+Let $Z_N(x)$ denote the full centered prime sum from the Mellin supplement. Since $\exp(\ii\pi)=-1$,
+\[
+ Z_N(x)=\sum_p a_p(x)(1+B\e^{\ii\pi(\log p-x)})
+       =\sum_p a_p(x)(1-\e^{\ii\pi y_p+\pi^2}).
+\]
+Set $M_k(x)=\sum_p a_p(x)h_k(y_p)$. At $z=\ii\pi$ the degree-zero term cancels exactly, giving $Z_N(x)=-\sum_{k\ge1}(\ii\pi)^k M_k(x)$. The three lowest nonconstant polynomials are $y$, $y^2/2-1$ and $y^3/6-y$.
+\newpage
+\sect{3. Independent control of the truncation error}
+For $N\ge16384$ take $r=\sqrt N/64$, $L=\lceil4N/\log r\rceil$ and
+\[
+ P_N(x)=-\sum_{1\le k<L}(\ii\pi)^k M_k(x).
+\]
+Here $L/N\to0$. For every sufficiently large $N$, uniformly on $N\le x\le N+1$,
+\[
+ \boxed{|Z_N(x)-P_N(x)|\le\e^{-N}.}
+\]
+\textbf{Proof.} For complex $u,v$ and $r\ge1$, weighting each omitted term by $r^{a+2b}\ge r^L$ gives
+\[
+ r^L\left|\e^{u+v}-\sum_{a+2b<L}\frac{u^a v^b}{a!\,b!}\right|
+ \le\exp(r|u|+r^2|v|).
+\]
+Put $u=\ii\pi y_p$ and $v=\pi^2$. The prime window gives $|y_p|\le4\sqrt N$. Hence $r|u|+r^2|v|\le N$, whereas $r^L\ge\e^{4N}$. The error for each exponential is at most $\e^{-3N}$. The elementary harmonic sum estimate of the Mellin supplement bounds the sum of the absolute centered prime weights by $C_0 N^2\e^N$ with $C_0=6(1+B)/(2\sqrt\pi)$. Since $|1+B\e^{\ii\theta}|\ge B-1>1$, this also bounds $\sum_p a_p$. Polynomial factors are absorbed for sufficiently large $N$.
+
+\sect{4. The first moment on the entire grid}
+For $x_j=N+j/N^2$, $0\le j\le\lfloor N^{3/4}\rfloor$, Lean proves
+\[
+ \boxed{\displaystyle \max_j |M_1(x_j)|\le 22(\e+1)\frac{\e^{N/2}}{N}}
+\]
+eventually. In the earlier expansion the magnitude of the first coefficient at $x=N$ was at least $\e^{N/2}$. Here the first contribution has magnitude $\pi|M_1|$.
+
+\textbf{Proof.} Let $D(x)=\e^{x/2+1/4}-\sum_p a_p(x)$. The earlier shrinking zero-free region and higher-power estimate give $N^3|D(x_j)|\le\e^{N/2}$ eventually. Choose the neighboring grid point $x+h$ with $h=N^{-2}$ at $j=0$ and $h=-N^{-2}$ otherwise. The prime set stays fixed. Then
+\[
+ \e^{-h/2}a_p(x+h)=a_p(x)\exp(hy_p/2-h^2/4).
+\]
+The exponential differs from $1+hy_p/2$ by at most $10/N^3$ by the elementary exponential remainder bound. The normalized pole cancels exactly. Thus
+\[
+ N^3\left|D(x)-\e^{-h/2}D(x+h)-hM_1(x)/2\right|\le10\sum_p a_p(x).
+\]
+Use $\sum_p a_p\le(\e+1)\e^{N/2}$ and $N^3|h|=N$ to conclude.
+\newpage
+\sect{5. The exact remaining estimate}
+Let $R_N(x)$ be the ordered signed sum over retained far pairs in the ratio supplement. The earlier localization and the squared truncation estimate give
+\[
+ |R_N(x)-|P_N(x)|^2|\le(3+C)\e^{N/2},\qquad
+ C=36\left(\frac{1+B}{2\sqrt\pi}\right)^2\e^{3/2}
+\]
+eventually throughout the sampling interval. The Lean theorem \texttt{hermiteIff} proves the equivalence of the following statements.
+\begin{enumerate}
+\item There is a fixed $A>0$ such that for infinitely many integer $N$,
+\[
+ \max_{0\le j\le\lfloor N^{3/4}\rfloor}|P_N(x_j)|^2\le A\e^{N/2}.
+\]
+\item Every nontrivial zero $\rho$ of the Riemann zeta function has $\Rea\rho\le3/4$.
+\end{enumerate}
+The first-moment estimate is still exponentially larger in scale than the required amplitude $\e^{N/4}$. A bound on the signed sum may use cancellation between degrees. The real and imaginary parts are respectively alternating sums of even and odd degrees, so each parity must separately meet the amplitude bound.
+
+\sect{6. A check on low-degree moment arguments}
+Consider the probability measure
+\[
+ \nu=\tfrac14\delta_{-2}+\tfrac12\delta_0+\tfrac14\delta_2 .
+\]
+Its integrals of $h_0,h_1,h_2,h_3$ equal $1,0,0,0$, exactly as for the reference Gaussian. Nevertheless $\e^{\ii\pi y}=1$ at all three atoms. Consequently
+\[
+ \int (1-\e^{\ii\pi y+\pi^2})\,d\nu=1-B.
+\]
+Scaling the measure by $\e^{N/2}$ gives an observable of magnitude $(B-1)\e^{N/2}$, larger than every fixed multiple of $\e^{N/4}$ eventually. The example rules out deductions from those four moment values alone. It is neither a prime distribution nor a counterexample to the desired estimate.
+
+\sect{7. Verification and sources}
+{\small The nine new modules in the archive cover degree grouping, series tails, truncation, transfer to the zero condition, the grid difference bound and the three-atom check. The first-moment estimate uses the earlier analytic input. The exponential truncation bound does not. The unproved quarter estimate is a named proposition, \texttt{hermiteSaving}.
+
+A. Akbari Esfahani, \emph{Spectral rigidity from finite samples} (Paper III v6) and the Euler, prime-pair, ratio, phase-reversal and Mellin supplements, unpublished drafts, 2026. The analytic foundation uses Anthropic, PBC, \href{https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23}{Zeta23}, including the port of \emph{PrimeNumberTheoremAnd}. The archive includes source notices.}
+\end{document}

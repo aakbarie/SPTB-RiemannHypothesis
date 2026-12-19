@@ -1,0 +1,669 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}\markright{Paper III \quad / \quad Research draft v5 \hfill Spectral rigidity \quad}
+\begin{document}
+
+{\small\scshape Akbar Akbari Esfahani \hfill Paper III / Research draft v5 / 15 December 2026}\par
+\vspace{7pt}
+{\LARGE\bfseries Spectral rigidity from finite samples\par}
+{\large Prime powers, shrinking windows and affine witnesses\par}
+\medskip
+
+\textbf{Abstract.} A cluster of closely spaced samples can recover the positive spectral edge of a discrete exponential field. The proof fixes one exponent, eliminates the others by shifts and bounds the logarithmic cost of recovery. Applied to a Gaussian average of prime powers, the method identifies the growth rate of a finite arithmetic maximum with the largest positive real displacement of a zeta zero, understood as a supremum. A bounded subsequence is equivalent to the Riemann hypothesis. For the spline observations of Paper I, we also obtain a quantitative sublinear bound at reciprocal weight on fine meshes. These are growth identities and criteria. We do not prove the independent arithmetic bound required for RH.
+
+\section*{A. An observable defined by prime powers}
+Let $\Lambda(n)=\log p$ if $n=p^k$ for a prime $p$ and $k\ge1$, and zero otherwise. Set
+\[
+ K(y)=\frac{e^{-y^2/4}}{2\sqrt\pi},\qquad
+ P_N(x)=e^{x/2+1/4}-
+ \sum_{\substack{n\ge2\\|\log n-N|\le3\sqrt N}}
+ \frac{\Lambda(n)}{\sqrt n}K(x-\log n).
+\]
+For integers $N\ge1$, let $J_N=\lfloor N^{3/4}\rfloor$, $x_{N,j}=N+j/N^2$ and
+\[
+ B_N=\max_{0\le j\le J_N}|P_N(x_{N,j})|,\qquad
+ d_\zeta=\sup\big(\{0\}\cup\{\Re\rho-1/2:\rho\text{ a nontrivial zero of }\zeta\}\big).
+\]
+\begin{theorem}[Prime-power growth]\label{prime}
+With natural logarithms,
+\[
+ \boxed{\displaystyle\lim_{N\to\infty}\frac{\log(1+B_N)}{N}=d_\zeta.}
+\]
+Moreover, RH is equivalent both to $\sup_N B_N<\infty$ and to the existence of a finite $M$ such that $B_N\le M$ for infinitely many $N$.
+\end{theorem}
+
+The observation span is at most $N^{-5/4}$. Each sum is finite, although the upper summation limit grows as $e^{N+3\sqrt N}$. Section B proves the sampling theorem. Sections C--E give the analytic argument and the proof of Theorem~\ref{prime}. Section F discusses numerical conditioning. Sections 1--12 develop the related squared-error theory and its limitations. The lettered and numbered sections use local notation.
+
+\textbf{Verification boundary.} The manuscript uses the classical local zero count and a contour shift justified below using the local partial fraction estimate \cite{siu}. The Lean theorem \texttt{PaperIII.primePowerFromBalance} takes the count and the vertical contour balance (including left-line integrability) as explicit hypotheses. It verifies the arithmetic inversion, truncations, growth limit and bounded-subsequence criterion from these inputs. Section 12a states the precise scope.
+\newpage
+\section*{B. Finite sampling and the cost of isolation}
+Let $\mathcal V\subset\mathbb C$ meet compact sets in finite sets and put $d=\sup(\{0\}\cup\{\Re v:v\in\mathcal V\})<\infty$. Combine coincident exponents. Give each $v$ a fixed nonzero coefficient $b_v$. Let $S_N\subset\mathcal V$ be finite and eventually contain each fixed mode. Write
+\[
+ F_N(x)=\sum_{v\in S_N}b_ve^{vx},\qquad
+ q_N=\max(0,|S_N|-1).
+\]
+\begin{theorem}[Finite sampling]\label{sample}
+Assume $8|v|\le N$ for all $v\in S_N$ eventually, $\sup_N\sum_{S_N}|b_v|<\infty$ and $q_N\log N=o(N)$. Take integers $q_N\le J_N\le N^2$ eventually. Suppose a family of observations $P_N$ satisfies
+\[
+ \max_{0\le j\le J_N}|P_N(N+j/N^2)-F_N(N+j/N^2)|\le K_0
+\]
+eventually with a fixed constant $K_0$. Then the maximum $B_N$ defined as in Section A has logarithmic rate $d$. If $d=0$ it is bounded. The same conclusions hold for any subsequence of horizons tending to infinity.
+\end{theorem}
+\begin{proof}
+The upper estimate is $B_N\le K_0+e^{d(N+1)}\sum_{S_N}|b_v|$. It also handles $d=0$. For $d>0$, \emph{first fix} $w\in\mathcal V$ with $\Re w>0$. By local finiteness choose $\delta_w>0$ below the distance to every other exponent, using the unit ball about $w$ and distance one outside. The constant can depend on $w$.
+
+Let $h=N^{-2}$ and $Q_v f(x)=f(x+h)-e^{vh}f(x)$. If $8|v|,8|w|\le N$, then $|vh|\le1/8$ and $|(w-v)h|\le1/4$. For $|z|\le1/4$, the exponential series gives $|e^z-1-z|\le |z|^2 e^{|z|}/2\le |z|/2$. Consequently
+\[
+ \tfrac12\le |e^{vh}|\le2,\qquad |e^{wh}-e^{vh}|\ge\delta_w/(4N^2)\quad(v\ne w).
+\]
+The product of $Q_v$ over $S_N\setminus\{w\}$ annihilates all competitors. Each factor increases the maximum norm by at most three and uses one extra sample. For large $N$ write $q=q_N$. Evaluating the product at $N$ gives
+\[
+ |b_w| e^{N\Re w}\left(\frac{\delta_w}{4N^2}\right)^q
+ \le 3^q\max_{0\le j\le q}|F_N(x_{N,j})|\le3^q(B_N+K_0).
+\]
+Since $B_N+K_0\le(1+K_0)(1+B_N)$, the loss in the logarithm is at most
+$q\log(12N^2/\delta_w)+\log((1+K_0)/|b_w|)=o_w(N)$.
+Take the liminf for each fixed $w$, then the supremum. No maximizing zero or common separation constant is needed.
+\end{proof}
+\newpage
+\section*{C. The signed Gaussian explicit formula}
+Write $H_x(s)=\exp((s-\tfrac12)^2+(s-\tfrac12)x)$ and
+\[
+ I_c(x)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}
+ -\frac{\zeta'}{\zeta}(s)H_x(s)\,ds.
+\]
+Throughout, $\rho$ ranges over distinct nontrivial zeros, $m(\rho)$ denotes analytic multiplicity and $v=\rho-1/2$. Set $b_v=m(\rho)e^{v^2}$.
+
+\begin{lemma}[Signed formula]\label{explicit}
+For $x\ge0$,
+\[
+ e^{x/2+1/4}-\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}K(x-\log n)
+ =\sum_\rho b_v e^{vx}-I_{-1}(x),\qquad
+ |I_{-1}(x)|\le C_0 e^{-3x/2}.
+\]
+Both sums converge absolutely at each fixed $x$.
+\end{lemma}
+\begin{proof}
+For real $a,y$, Gaussian Fourier inversion gives
+\[
+ \frac1{2\pi i}\int_{a-i\infty}^{a+i\infty} e^{z^2+zy}\,dz
+ =\frac{e^{a^2+ay}}{2\pi}\int_{\mathbb R}e^{-u^2}e^{iu(2a+y)}\,du
+ =K(y).
+\]
+On $\Re s=2$, the series for $-\zeta'/\zeta$ is absolutely convergent. Its terms after multiplication by $H_x$ are dominated by $\Lambda(n)n^{-2}e^{9/4+3x/2-u^2}$, summable and integrable. Thus $I_2$ equals the prime sum by $z=s-1/2$ and $y=x-\log n$.
+
+For large $k$ the number of ordinates in $[k-1,k+2]$, with multiplicity, is $O(\log k)$ \cite[p.~3]{siu}. Exclude intervals of radius $c/\log k$ around them with $c>0$ sufficiently small. Some $H\in[k,k+1]$ remains. By conjugation both $\pm H$ work. The local partial fraction formula
+\[
+ \frac{\zeta'}{\zeta}(\sigma+iu)=
+ \sum_{|\Im\rho-u|\le1}\frac{m(\rho)}{\sigma+iu-\rho}+O(\log |u|),
+ \qquad -1\le\sigma\le2,
+\]
+bounds the horizontal integrals by $O_x(e^{-H^2}\log^2 H)$ at these heights. Take $H\to\infty$ at fixed $x$. The zero sum converges absolutely by $|b_v|\le m(\rho)e^{1/4-(\Im\rho)^2}$ and the same count.
+
+The residue at $1$ is $+H_x(1)$ and each nontrivial zero contributes $-m(\rho)H_x(\rho)$. There is no pole at zero and the first trivial zero is at $-2$. Both vertical lines oriented upward therefore give $I_2-I_{-1}=H_x(1)-\sum_\rho b_v e^{vx}$. On the left line the functional equation and Stirling's estimate give $\zeta'/\zeta(-1+iu)=O(\log(2+|u|))$, with bounded heights handled by continuity. Integrate against $e^{9/4-3x/2-u^2}$ to conclude.
+\end{proof}
+\newpage
+\section*{D. Uniform truncation on a moving interval}
+The contour limit in Section C was pointwise in $x$. Here we require estimates uniform for $N\le x\le N+1$. The two truncations have different costs.
+
+\begin{lemma}[Arithmetic tail]\label{ptail}
+For fixed $A>0$, the sum in Lemma~\ref{explicit} restricted to $|\log n-N|>A\sqrt N$ is
+\[
+ \ll_A \exp\big((1/2-A^2/4)N+O_A(\sqrt N+\log N)\big).
+\]
+In particular $A=3$ gives $O(e^{-N})$.
+\end{lemma}
+\begin{proof}
+For $k\le\log n<k+1$ there are at most $e^{k+1}$ integers, each with $\Lambda(n)\le k+1$. Set $r=|k-N|$. Then $|x-\log n|\ge\max(0,r-1)$ and a bin contributes at most a constant times
+\[
+ (k+1)\exp\big(k/2-\max(0,r-1)^2/4\big).
+\]
+Only $r\ge A\sqrt N-1$ occur. Bound $k$ by $N+r$. From the first possible integer $r$ onward the majorant decreases geometrically, since increasing $r$ by one changes the exponent by $3/4-r/2$ and the polynomial ratio is at most two. There are at most two bins per $r$. The first term yields the claim.
+\end{proof}
+
+\begin{lemma}[Zero tail]\label{ztail}
+For fixed $D>0$, the absolute sum over $|\Im v|>D\sqrt N$ is
+\[
+ \ll_D\exp\big((1/2-D^2)N+O_D(\sqrt N+\log N)\big).
+\]
+In particular $D=2$ gives $O(e^{-N})$.
+\end{lemma}
+\begin{proof}
+Write $v=a+i\gamma$. Then $|b_v e^{vx}|=m(\rho)e^{a^2-\gamma^2+ax}$ and $|a|\le1/2$. The two bins $k\le|\gamma|<k+1$ contribute at most
+$C\log(2+k)e^{1/4+(N+1)/2-k^2}$ by the local count. Sum the geometric majorant starting at $\lfloor D\sqrt N\rfloor$.
+\end{proof}
+
+\textbf{Choice of radii.} Exponential decay follows for $A>\sqrt2$ and $D>1/\sqrt2$. The strict inequalities $A>\sqrt6$ and $D>\sqrt{3/2}$ suffice for an $O(e^{-N})$ remainder. The specific radii in Section A and Section E leave room for rounding. Only a bounded error is needed in Theorem~\ref{sample}.
+\newpage
+\section*{E. Recovery of the zeta edge}
+\begin{proof}[Proof of Theorem~\ref{prime}]
+Take $\mathcal V=\{\rho-1/2\}$ and $S_N=\{v\in\mathcal V:|\Im v|\le2\sqrt N\}$. Multiplicities enter $b_v$ once per distinct mode. By Sections C and D,
+\[
+ F_N(x)=\sum_{v\in S_N}b_v e^{vx},\qquad
+ \sup_{N\le x\le N+1}|P_N(x)-F_N(x)|\ll e^{-N}.
+\]
+Absolute Gaussian summability bounds the coefficient mass. The strip implies
+$8|v|\le 8(1/2+2\sqrt N)\le N$ eventually. The local count in Section C gives
+\[
+ |S_N|=O(\sqrt N\log N),\quad
+ q_N\le\lfloor N^{3/4}\rfloor,\qquad q_N\log N=O(\sqrt N\log^2 N)=o(N)
+\]
+for large $N$. Thus Theorem~\ref{sample} gives the required limit.
+
+For clarity, applying the product of shifts directly to the error costs at most $3^{q_N}O(e^{-N})$. Even after division by the gain lower bound, the propagated error is
+\[
+ O\left(e^{-N}(12N^2/\delta_w)^{q_N}\right)
+ =\exp\big(-N+O_w(\sqrt N\log^2 N)\big)
+\]
+as an upper bound. Here $w$ stays fixed. Equivalently, one can apply the isolation inequality solely to $F_N$ and use the uniform error only at the end, as in Section B.
+
+Reflection $\rho\mapsto1-\rho$ implies $d_\zeta=0$ exactly under RH. In this case $B_N\le\sum_\rho m(\rho)e^{-(\Im\rho)^2}+O(e^{-N})$, so even the supremum is finite. If $d_\zeta>0$, every sufficiently large $N$ satisfies $B_N\ge e^{d_\zeta N/2}-1$. This excludes every bounded subsequence.
+\end{proof}
+
+\textbf{What remains to prove RH.} It suffices that for each $\varepsilon>0$ there be arbitrarily large $N$ with $B_N\le e^{\varepsilon N}$. The quantifiers allow the sequence to depend on $\varepsilon$. All samples in each selected block must meet the estimate. The growth theorem alone gives no such arithmetic bound.
+
+\textbf{A different sampling budget.} The same proof works for integer sample counts $\lfloor N^\theta\rfloor+1$ with $1/2<\theta\le2$. The given zero count does not justify $\theta=1/2$. Oversampling does not demand additional annihilators.
+\newpage
+\section*{F. Conditioning and interpretation}
+\textbf{Identifiability and precision.} A fixed target of positive excess $a$ and ordinate $\gamma$ contributes a term of modulus
+\[
+ m(\rho)e^{a^2-\gamma^2+ax}.
+\]
+Its exponential rate is $a$, even when the coefficient is extremely small. For multiplicity one the scale at which the individual term reaches unit magnitude is $x=(\gamma^2-a^2)/a$. For example, a hypothetical zero with $a=0.01$ and $|\gamma|=10^6$ reaches that scale near $10^{14}$. This calculation concerns one mode. Other terms and the isolation cost can delay detection further.
+
+A second difficulty is arithmetic cancellation. The pole term at $x=N$ has size $e^{N/2+1/4}$. To resolve an absolute error of order one by direct subtraction requires roughly $(N/2+1/4)/\log 10$ decimal digits, before guard digits or summation error. A smaller residual requires still higher precision. These are scale estimates for straightforward evaluation.
+
+\begin{center}
+\begin{tabular}{r r r}
+\hline
+Horizon $N$ & Samples $J_N+1$ & Digits for unit resolution, rounded up\\
+\hline
+100 & 32 & 22\\
+1,000 & 178 & 218\\
+10,000 & 1,001 & 2,172\\
+100,000 & 5,624 & 21,715\\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Why the finite theorem matters.} A maximum over a shrinking cluster avoids dependence on a single phase. An exact cancellation at one point need not persist through all the shifts. The proof controls the exponential cost of these shifts. It gives no uniform finite detection horizon across spectra. The theorem also supplies no efficient way to evaluate the prime sum.
+
+\textbf{Connection to the spline problem.} The arithmetic statistic measures amplitude. Its rate is $d_\zeta$. The affine observations below measure squared errors and recover $2d$. They use a fixed local field and a truncated derivative. When the shifted supports coincide, the edge agrees even though the coefficients, sampling scheme and normalization differ. No pointwise equality between the scores is asserted.
+
+\textbf{Guide to the remaining sections.} Sections 1--6 develop the mixed theorem and two lower bounds. Sections 7--8 address value-only recovery. Sections 9--9b specialize to reciprocal weights and actual zeros. Sections 10--11 distinguish information in a history from information at a single horizon. Section 12 records verification and outstanding assumptions.
+\newpage
+\section*{1. Spectral input and admissibility}
+Let $\Lambda\subset\{z:|\Re z|\le M\}$ meet compact sets in finite sets. Combine equal exponents and drop zero coefficients. Define
+\[
+ f(t)=\sum_{z\in\Lambda}a_z e^{zt},\quad
+ G_X(t)=\sum_{|\Im z|\le X} za_z e^{zt},\quad
+ d=\max(0,\sup_{z\in\Lambda}\Re z).
+\]
+Take $d=0$ for empty support. The field $f$ is the local $L^2$ limit on $[0,\infty)$ of cuts $|\Im z|\le Y$ as $Y\to\infty$. It stays fixed as $T$ varies. Only $G_X$ uses $X=X(T)$.
+\textbf{Spectral assumptions.} Write $A_k=\sum_{k\le\Im z<k+1}|a_z|$ and $N(Y)=\#\{z\in\Lambda:|\Im z|\le Y\}$. Require $\sum_{k\in\mathbb Z} A_k^2<\infty$ and $N(X)\log(2+X+N(X))=o(T)$. Section 4 constructs $f$.
+
+
+\textbf{Observation schedule.} Use finitely many intervals $I\subset[0,T]$ with disjoint interiors, lengths $\ell_I>0$ and weights $\lambda_I>0$. Fix this schedule independently of the input.
+\begin{enumerate}
+\item[(A1)] $h\asymp1/\log T$ and $X\asymp1/h$.
+\item[(A2)] $\lambda_{\max}=\max_I\lambda_I=O(h^2)$. Put $C_T=1+12\max_I\lambda_I/\ell_I^2$.
+\item[(A3)] Some $I_*=[s,s+L]$ has $s/T\to1$, $L\asymp h$ and $\lambda_*\asymp h^2$.
+\end{enumerate}
+All comparisons are uniform for large $T$. Call a schedule satisfying (A1)--(A3) \emph{rate admissible} if $\log C_T=o(T)$ and \emph{uniformly admissible} if $C_T=O(1)$.
+Let $p_I$ be the best affine $L^2(I)$ fit to $f$. All derivatives of fits are taken inside cells. Define
+\[
+ E=\sum_I\|f-p_I\|_2^2,\qquad
+ D=\sum_I\lambda_I\|G_X-p_I'\|_2^2,\qquad F_X=E+D.
+\]
+Here $D$ includes its weight. Write $W$ for the infimum of this total cost over all choices of affine lines in place of $p_I$.
+\begin{theorem}[Growth identity]\label{main}
+
+For rate admissible schedules, each $S\in\{D,W,F_X\}$ satisfies
+\[
+ \boxed{\displaystyle\lim_{T\to\infty}\frac{\log(1+S)}T=2d.}
+\]
+For $W$ alone (A1)--(A3) suffice. If $d=0$, then $W=O(1+T)$, and uniform admissibility gives this linear bound for $D$ and $F_X$ as well.
+\end{theorem}
+\newpage
+\section*{2. The exact witness and the cost of fitting values first}
+\textbf{Relation to earlier work.} We follow Paper I \cite{one} in truncating the derivative. We use the term \emph{witness} from Paper II \cite{two} for the squared distance to a closed model. The proof of Theorem~\ref{main} is contained in Sections 1, 2, 4 and 5. Both earlier manuscripts are unpublished. We use no result from either one.
+
+For each cell, let $q_I$ denote its midpoint. The functions $1,t-q_I$ are orthogonal with squared norms $\ell_I,\ell_I^3/12$. Projection therefore gives the unique minimizing line
+\[
+ p_I(t)=\ell_I^{-1}\int_I f(x)\,dx+
+ (t-q_I)\frac{12}{\ell_I^3}\int_I(x-q_I)f(x)\,dx .
+\]
+Both moments exist by Cauchy--Schwarz. We work in the complex product space
+\[
+ \mathcal H_T=\bigoplus_I (L^2(I)\oplus L^2(I)),\qquad
+ \|(u,v)\|_T^2=\sum_I(\|u_I\|_2^2+\lambda_I\|v_I\|_2^2).
+\]
+The observation is $y_T=(f|_I,G_X|_I)_I$. The closed model is
+$\mathcal M_T=\bigoplus_I\{(p,p'):p\text{ affine on }I\}$.
+This model is closed because it has finite dimension. The cells minimize independently, so $W=\operatorname{dist}^2(y_T,\mathcal M_T)$. This construction requires no $H^1$ regularity of $f$. The chosen pair $(p_I,p_I')$ gives $F_X$ and need not be the orthogonal projection of $y_T$.
+
+\begin{theorem}[Exact cell comparison]\label{gap}
+On a cell of length $\ell$ and weight $\lambda$ put $b_0=p_I'$, $g=\ell^{-1}\int_I G_X$, $A=\ell^3/12$ and $B=\lambda\ell$. Write $E_I,D_I,F_I,W_I$ for the four cell costs. Then
+\[
+ \begin{aligned}
+ U_I&=E_I+\lambda\|G_X-g\|_2^2,\\
+ W_I&=U_I+\frac{AB}{A+B}|b_0-g|^2,\qquad
+ F_I=U_I+B|b_0-g|^2,\\
+ F_I-W_I&=\frac{B^2}{A+B}|b_0-g|^2,\qquad
+ W_I\le F_I\le(1+12\lambda/\ell^2)W_I .
+ \end{aligned}
+\]
+The comparison factor is sharp for unrestricted product-space data.
+\end{theorem}
+\begin{proof}
+Center the affine coordinate at the midpoint. For fixed slope $b$, the optimal intercept is the cell mean of $f$. Orthogonality of the value residual and centering of $G_X$ leave the cost $U_I+A|b-b_0|^2+B|b-g|^2$. Completing the square gives the minimizing slope $(Ab_0+Bg)/(A+B)$ and both formulas. Equality in the upper comparison holds for affine value data and constant derivative data with different slopes, so $U_I=0$ and $b_0\ne g$.
+\end{proof}
+
+
+\textbf{Transfer of rates.} Summing the comparison gives $W\le F_X\le C_T W$. Therefore
+\[
+ 0\le \frac{\log(1+F_X)}T-\frac{\log(1+W)}T\le\frac{\log C_T}T.
+\]
+Uniform admissibility transfers any upper bound up to a constant. Rate admissibility transfers the exponential rate. The derivative score $D$ needs its own lower bound, proved in Section 5.
+
+\textbf{Endpoint conventions.} On regular cells of length $h$ take $\lambda\asymp h^2$. Discarding the final fragment or merging it into its neighbor satisfies (A1)--(A3). Keeping it with $\lambda_I\asymp\ell_I^2$ works as well. A global weight on a short fragment can violate rate admissibility.
+\newpage
+\section*{3. Two failures of observation}
+\subsection*{A field invisible to both value and true derivative errors}
+Use complete cells. Define $F_{\rm true}$ by replacing $G_X$ by the within-cell derivative $f'$ in $F_X$. Fix $a>0$. On $t=m+u$, $m=\lfloor t\rfloor$, $0\le u<1$, set
+\[
+ f(t)=e^{am}[1+(e^a-1)u],\qquad
+ h(T)=2^{-\lceil\log_2\log T\rceil}.
+\]
+For $T\ge e$ every integer is a grid knot. This continuous locally $H^1$ field is affine on each cell, so $E=F_{\rm true}=0$ although $f(t)\asymp e^{at}$. The periodic factor $e^{-at}f(t)$ has Fourier coefficients
+\[
+ \int_0^1 e^{-(a+2\pi ik)u}[1+(e^a-1)u]\,du
+ =\frac{(e^a-1)(1-e^{-a})}{(a+2\pi ik)^2}.
+\]
+Absolute summability and Fourier uniqueness give the expansion with $z_k=a+2\pi ik$. Take $X=1/h$ and $\lambda_I=h^2$ on full cells. All hypotheses of Theorem~\ref{main} hold. In particular $N(X)=O(1+X)$. Thus the very same field has mixed rate $2a$. Replacing its piecewise constant derivative by a finite exponential sum changes what the detector sees.
+
+\subsection*{A bounded field with an exponentially inflated slope penalty}
+Take $f(t)=\{t\}^{1/4}$, with $\{t\}$ the fractional part. Its Fourier exponents are $2\pi ik$, so $d=0$. Parseval gives square-summable coefficients, and each unit frequency bin has at most one term. Hence $N(X)=O(1+X)$ and both spectral assumptions hold. Choose
+\[
+ T_n=n+e^{-n},\qquad h_n=1/\lceil\log n\rceil,\qquad
+ X_n=h_n^{-1},\qquad \lambda_I=h_n^2 .
+\]
+Every integer is a knot. Retain the final fragment $[n,T_n]$ of length $\ell=e^{-n}$ with the global weight. Here $\log C_{T_n}/T_n\to2$, violating rate admissibility. Using $x=t-n$ gives the slope
+\[
+ b_0=\frac{12}{\ell^3}\int_0^\ell (x-\ell/2)x^{1/4}\,dx
+     =\frac8{15}\ell^{-3/4},\qquad
+ \ell |b_0|^2=\frac{64}{225}e^{n/2}.
+\]
+By Cauchy--Schwarz and Parseval, $\|G_{X_n}\|_\infty\le X_n\sqrt{N(X_n)}\|f\|_{L^2(0,1)}=O(X_n^{3/2})$. Thus $|g|=o(|b_0|)$ on the fragment. Jensen's inequality yields
+\[
+ F_X(T_n)\ge h_n^2\ell|b_0-g|^2
+ \ge (64/225+o(1))h_n^2e^{n/2}.
+\]
+Hence $\liminf_n T_n^{-1}\log(1+F_X(T_n))\ge1/2$. Yet $W=O(1+T_n)$ by the zero model and the unit-interval estimate in Section 4, which only needs $\max_I\lambda_I=O(h_n^2)$ for this conclusion. The excess is the projection discrepancy in Theorem~\ref{gap}. Rescaling just the final weight to $\ell^2$ restores the linear bound for $F_X$.
+
+The first example loses a distinction when observations are reduced to residuals. In the second, the observed field remains bounded while the chosen scoring procedure amplifies the slope of a short fit.
+\newpage
+\section*{4. Common upper bound}
+\begin{lemma}[Two interval averages]\label{bins}
+For finite $U\subset\Lambda$ put
+\[
+ P_U(t)=\sum_{z\in U}a_z e^{zt},\qquad A_k(U)=\sum_{\substack{z\in U\\ k\le\Im z<k+1}}|a_z|.
+\]
+Let $K(n)=(1+|n|)^{-2}$ and $R_K=\sum_{n\in\mathbb Z}K(n)<\infty$. For $T\ge0$,
+\[
+ \int_0^T |P_U(t)|^2\,dt
+ \le 4e^{2M}(2T+4)e^{2d(T+1)} R_K\sum_k A_k(U)^2 .
+\]
+\end{lemma}
+\begin{proof}
+For $-1\le x\le0$, the interval $[x,x+T+1]$ covers $[0,T]$. Average the resulting upper bounds over $x$ to obtain
+\[
+ \int_0^T |P_U(t)|^2\,dt\le\int_{-1}^0\int_0^{T+1}|P_U(x+y)|^2\,dy\,dx .
+\]
+Write $J(a,b;\xi)=\int_a^b e^{\xi t}dt$. In the finite expansion the pair $z,v$ contributes
+$a_z\overline{a_v}J(-1,0;\xi)J(0,T+1;\xi)$ with $\xi=z+\overline v$. If $|e^{\xi t}|\le H$ on $[a,b]$, then $|J|\le(b-a)H$ and $|\xi||J|\le2H$ by integrating the derivative. For bins $i,j$ of $z,v$, respectively, $|i-j|\le1+|\xi|$, so
+\[
+ (1+|i-j|)|J|\le (2+2(b-a))H .
+\]
+This also covers $\xi=0$. Use $H=e^{2M}$ and $H=e^{2d(T+1)}$ on the two intervals. Their product estimate gives the stated prefactor times $\sum_{i,j}A_i(U)A_j(U)K(i-j)$. The inequality $2ab\le a^2+b^2$ bounds this sum by $R_K\sum_i A_i(U)^2$.
+\end{proof}
+
+\textbf{One field for all horizons.} For cuts at $Z\ge Y$, their difference uses only bins with $|k|\ge Y-1$. The squared tail mass tends to zero. For every fixed $T$ completeness gives an $L^2(0,T)$ limit. Restriction to a shorter interval is contractive, so the limits agree almost everywhere on overlaps. Choose representatives on integer horizons and use the $n$th on $(n-1,n]$. The countably many exceptional sets have null union. This defines $f$ up to null sets and norm convergence passes the estimate to $f$. Applying the lemma on $[0,1]$ to $a_z e^{zm}$ gives the unit-interval bound $\int_m^{m+1}|f|^2\ll_M e^{2dm}\sum_k A_k^2$ for integers $m\ge0$, also for tails.
+
+\textbf{Scores.} The bin masses of $G_X$ are at most $(M+X)A_k$. Testing $W$ with zero lines and summing over disjoint interiors gives
+\[
+ W\le\|f\|_{L^2(0,T)}^2+\lambda_{\max}\|G_X\|_{L^2(0,T)}^2
+ \ll_M(1+T)e^{2dT}[1+\lambda_{\max}(M+X)^2]\sum_k A_k^2 .
+\]
+The bracket is bounded by (A1)--(A2). Section 2 gives $D\le F_X\le C_T W$. Hence the upper rates are at most $2d$ under rate admissibility. If $d=0$, nonnegativity gives equality and bounded $C_T$ gives the linear bounds.
+\newpage
+\section*{5. A certificate built from shifts}
+On the selected cell $I_*$ put $K_*=\lambda_*\inf_{c\in\mathbb C}\|G_X-c\|_{L^2(I_*)}^2$. Every affine derivative is constant. Dropping the other cells and the nonnegative value costs gives $K_*\le D$ and $K_*\le W\le F_X$. For any nonzero bounded functional $\mathcal L$ killing constants,
+\[
+ |\mathcal L(G_X)|=|\mathcal L(G_X-c)|\le\|\mathcal L\|\|G_X-c\|_2,\qquad
+ K_*\ge\lambda_*|\mathcal L(G_X)|^2/\|\mathcal L\|^2 .
+\]
+We eliminate each retained competitor exactly, regardless of its amplitude.
+
+Assume $d>0$ and fix any $w\in\Lambda$ with $u=\Re w>0$. Eventually $|\Im w|\le X$. Write $I=I_*$ and, locally in Sections 5--6, use $h=L$ for its length. Thus $s/T\to1$ and $h\asymp X^{-1}$. We prove the lower bound for an arbitrary constant $c$, including the fitted slope. Write
+\[
+ R(t)=G_X(t)-c,\qquad
+ V=\big(\{z\in\Lambda:|\Im z|\le X\}\setminus\{w\}\big)\cup\{0\},
+ \qquad m=|V|.
+\]
+Including zero accounts for the constant. Local finiteness gives
+$\eta_w=\min(1,\inf_{v\in(\Lambda\cup\{0\})\setminus\{w\}}|w-v|)>0$.
+This quantity depends only on the fixed target. The other modes may approach one another arbitrarily closely.
+
+\subsection*{A product of shifts}
+Take $\tau=\min\{h/(2m),1/[8(1+M+X)]\}$. For $S_\tau g(t)=g(t+\tau)$ define
+\[
+ Q(y)=\prod_{v\in V}(y-e^{\tau v})=\sum_{j=0}^m q_j y^j .
+\]
+This is the annihilating polynomial construction of Prony methods \cite{prony}, with the target omitted. On $J=[s,s+h/2]$ every shift remains inside $I$, and
+\[
+ Q(S_\tau)R(t)=w a_w Q(e^{\tau w})e^{wt},\qquad
+ \norm{Q(S_\tau)R}_{L^2(J)}
+ \le \sum_j|q_j|\norm{R}_{L^2(I)}\le 3^m\norm{R}_{L^2(I)} .
+\]
+The coefficient bound follows by multiplying the factors' coefficient norms. Since $|\tau(w-v)|\le1/4$, the Taylor remainder gives $|e^\xi-1|\ge|\xi|/2$ in this disk. Also $|e^{\tau v}|\ge1/2$. Hence
+\[
+ |Q(e^{\tau w})|\ge(\tau\eta_w/4)^m,\qquad
+ \boxed{\norm{R}_{L^2(I)}\ge |w a_w|\sqrt{h/2}\ e^{us}
+          (\tau\eta_w/12)^m.}
+\]
+The cost in the logarithm is $O_w(m\log(2+X+m))=o(T)$, since $h^{-1}\asymp X$ and $m\le N(X)+1$. Also $|\log(\lambda_* h)|=o(T)$. Squaring and taking the infimum over $c$ gives
+\[
+ \liminf_{T\to\infty} T^{-1}\log(1+K_*)\ge 2u.
+\]
+Take the supremum over fixed targets after taking the liminf. Together with Section 4, this proves Theorem~\ref{main}. For $d=0$ nonnegativity suffices. \hfill$\square$
+
+The argument is an existence estimate. The cost can be large at practical horizons, and the proof requires no computation of $Q$ from noisy observations.
+
+
+
+For a scalar dual certificate, pair $Q(S_\tau)R$ on $J$ with the unit vector $e^{wt}/\|e^{wt}\|_{L^2(J)}$ using the complex inner product linear in its first argument. This functional on $R$ has norm at most $3^m$ and kills constants.
+\newpage
+\section*{6. A certificate built from a local test function}
+The lower bound also follows without translations or a sampling condition. Retain $I,V,w,m,R$ from Section 5. With $\partial=d/dt$, let
+\[
+ P(y)=\prod_{v\in V}(y-v),\qquad
+ B_m(x)=[4x(1-x)]^m,\qquad
+ \psi(t)=B_m((t-s)/h).
+\]
+The derivatives of $\psi$ of orders $0,\ldots,m-1$ vanish at both endpoints. Repeated integration by parts on $I$ gives the exact bilinear identity
+\[
+ \int_I R(t)P(-\partial)\psi(t)\,dt
+ =\int_I P(\partial)R(t)\psi(t)\,dt
+ =w a_w P(w)\int_I e^{wt}\psi(t)\,dt.
+\]
+There are no boundary terms and the calculation differentiates only a finite exponential sum. Since the target is fixed, eventually $|\Im w|h\le1$. Rotate by $e^{-i(\Im w)s}$ and take real parts. On the middle half of the cell $B_m\ge(3/4)^m$, so
+\[
+ \left|\int_I e^{wt}\psi(t)\,dt\right|
+ \ge \tfrac14 h e^{us}(3/4)^m,\qquad |P(w)|\ge\eta_w^m.
+\]
+The sum of absolute coefficients of $B_m$ is $8^m$ and its degree is $2m$. Thus $\norm{\partial^j\psi}_\infty\le8^m(2m/h)^j$ for $0\le j\le m$. Expanding $P$ yields
+\[
+ \norm{P(-\partial)\psi}_{L^2(I)}
+ \le\sqrt h\,8^m\prod_{v\in V}(2m/h+|v|)
+ \le\sqrt h\,[8(2m/h+M+X)]^m .
+\]
+Cauchy--Schwarz therefore gives
+\[
+ \norm R_{L^2(I)}\ge
+ \frac{|w a_w|\sqrt h}{4}e^{us}
+ \left(\frac{3\eta_w}{32(2m/h+M+X)}\right)^m.
+\]
+The logarithmic loss is again $o(T)$. This proves the same lower bound on the exponential rate.
+
+\subsection*{If both observations use a cutoff}
+A related convention fits $f_X=\sum_{|\Im z|\le X}a_ze^{zt}$ instead of $f$. The preceding arguments still apply because $c$ was arbitrary and Lemma~\ref{bins} controls subsums. In fact even the truncated value residual alone has ordinary rate $2d$. For this claim replace $R$ by $f_X-p_I$ and replace $P(y)$ by $yP(y)$ to kill every affine function. Use $B_{m+1}$ in the test. The surviving coefficient is $a_w wP(w)$, and one extra factor costs $o(T)$ in the logarithm. This conclusion concerns the changing finite field. The fixed infinite field in Section 3 behaves differently.
+
+\textbf{Relation between the certificates.} On a fixed finite exponential span, $(S_\tau-e^{\tau v})/\tau$ tends to $\partial-v$ as $\tau\to0$. Multiplying the finitely many factors gives $\tau^{-m}Q(S_\tau)\to P(\partial)$. No limit uniform in $m$ is invoked. Each norm estimate was proved separately.
+\newpage
+\section*{7. Recovery from the value residual on two grids}
+Here $f$ is a fixed locally square-integrable function, without spectral assumptions. For $\kappa>0$ set
+\[
+ T_n\log T_n=\kappa n,\qquad h_n=T_n/n,\qquad E_n=E(T_n,h_n).
+\]
+Write $T=T_n$, $h=h_n$, $b=h_{n+1}$ and $r=h-b$. The mean value theorem gives $T_{n+1}-T_n=\kappa/(1+\log\xi)$ for an intermediate $\xi$. Hence
+\[
+ r/b=\log(T_{n+1}/T_n)/\log T\sim1/(n\log T),\qquad
+ r\asymp_\kappa 1/(T\log^3 T).
+\]
+In particular $2nr<b$ eventually. Each knot $jh$, $1\le j<n$, lies $jr$ to the right of $jb$. The interval $[jh-jr,jh+jr]$ is contained in the second cell $[jb,(j+1)b]$. Its halves lie in adjacent first-grid cells. These intervals have disjoint interiors.
+
+\begin{theorem}[Two-grid bound]\label{grid}
+Let $p_0$ be the first cell's fitted line extended to $[0,T]$ and $B=\norm{f}_{L^2(0,1)}^2$. For all sufficiently large $n$,
+\[
+ \norm{f-p_0}_{L^2(0,T)}^2\ll(T/r)^3(E_n+E_{n+1}),\qquad
+ \norm f_{L^2(0,T)}^2\ll (T/h)^3 B+(T/r)^3(E_n+E_{n+1}).
+\]
+\end{theorem}
+\begin{proof}
+For any line $p$ and interval $J\subset[0,T]$ of length $\ell$, writing $p=a+c(t-\operatorname{mid}J)$ gives $\norm p_{L^2(J)}^2=\ell|a|^2+\ell^3|c|^2/12$. Thus $\norm p_{L^2(0,T)}^2\le24(T/\ell)^3\norm p_{L^2(J)}^2$.
+
+Extend the first-grid lines $p_j$ and second-grid lines $q_j$ to $[0,T]$. On the left half at $jh$ compare $p_{j-1}$ with $q_j$ by inserting $f$. On the right compare $p_j$ with $q_j$. Let $e_j$ be the sum of both grids' squared errors on the two halves. Extrapolating the two differences gives
+\[
+ \norm{p_j-p_{j-1}}_{L^2(0,T)}^2\ll(T/(jr))^3e_j,\qquad
+ \sum_j e_j\le E_n+E_{n+1}.
+\]
+The piecewise fit $P$ satisfies $P-p_0=\sum_{j=1}^{n-1}{\bf1}_{[jh,T]}(p_j-p_{j-1})$. The triangle inequality followed by Cauchy--Schwarz gives
+\[
+ \norm{P-p_0}_2\ll (T/r)^{3/2}\sum_j j^{-3/2}\sqrt{e_j}
+ \le C(T/r)^{3/2}\sqrt{\zeta(3)\sum_j e_j}.
+\]
+Now $\norm{f-P}_2^2=E_n$ and $\norm{p_0}_{L^2(0,h)}^2\le B$ for $h\le1$. Extrapolate $p_0$ to finish.
+\end{proof}
+
+For $\phi\in C_c^\infty(0,L)$, set $D_\phi f(t)=\int_0^L\phi''(u)f(t+u)\,du$. Since $D_\phi p_0=0$, Young's inequality on the zero extension of $(f-p_0)|_{[0,T]}$ gives
+$\norm{D_\phi f}_{L^2(0,T-L)}^2\ll\norm{\phi''}_1^2(T/r)^3(E_n+E_{n+1})$ for $T>L$.
+
+
+\newpage
+\section*{8. The value rate on two grids}
+\begin{theorem}[Fixed-field value rate]
+Under Section 1's strip, local finiteness and bin assumptions alone,
+\[
+ \limsup_{n\to\infty}T_n^{-1}\log(1+E_n)=2d .
+\]
+\end{theorem}
+\begin{proof}
+Here $E_n$ is unweighted. Let $b_*$ be half the left side. Lemma~\ref{bins} gives $b_*\le d$. Theorem~\ref{grid} loses only polynomial factors, since $(T/r)^3\ll_\kappa T^6\log^9 T$. As $T_{n+1}/T_n\to1$, monotonicity of the integrated squared field gives $\norm f_{L^2(0,T)}\le C_\epsilon e^{(b_*+\epsilon)T}$ for every $\epsilon>0$, including intermediate horizons. Cauchy--Schwarz on unit intervals makes the Laplace integral holomorphic for $\Re s>b_*$. For $\Re s>d$,
+\[
+ \int_0^\infty e^{-st}f(t)\,dt=\sum_{z\in\Lambda}a_z/(s-z).
+\]
+Lemma~\ref{bins} on tails justifies passage from finite sums. The series converges normally on compact sets away from $\Lambda$, since $\sum_k A_k/(1+|k|)<\infty$. Each $z$ has residue $a_z\ne0$. Meromorphic uniqueness excludes any such pole in $\Re s>b_*$. Thus $d\le b_*$.
+\end{proof}
+
+\textbf{True derivative on two grids.} Take $\lambda_I\asymp h_n^2$ and assume
+$\sum_k(\sum_{k\le\Im z<k+1}|za_z|)^2<\infty$.
+Lemma~\ref{bins} applied to differentiated partial sums then gives local $L^2$ convergence of derivatives, hence $f\in H^1_{\rm loc}$ by weak differentiation. The zero model and Theorem~\ref{gap} with these derivative bins and the lower bound $F_{\rm true}\ge E$ give
+$\limsup_n T_n^{-1}\log(1+F_{\rm true})=2d$ on the two-grid schedule. For the zeta field below, $\alpha>3/2$ suffices. Section 3 rules out extending this result to all comparable meshes.
+
+\newpage
+\section*{9. Reciprocal weights and the confinement criterion}
+Let $m:\mathbb C\to\mathbb N_0$ have locally finite support in $0\le\Re\rho\le1$, with $m(0)=0$ and $m(\overline\rho)=m(\rho)$. Throughout this section assume the unit-bin count, including multiplicities,
+\begin{equation}\label{count}
+ \sum_{k\le\Im\rho<k+1}m(\rho)\le C\log(2+|k|)\qquad(k\in\mathbb Z).
+\end{equation}
+Fix $1/2\le\sigma<1$, write $\rho=\beta+i\gamma$ and let $\alpha>1/2$. The following formulas use only supported points. At every finite height $Y$,
+\[
+ \sum_{|\gamma|\le Y}\frac{m(\rho)}{|\rho|^\alpha}e^{(\beta-\sigma)t}\cos(\gamma t)
+ =
+ \sum_{|\gamma|\le Y}\frac{m(\rho)}{|\rho|^\alpha}e^{(\rho-\sigma)t}.
+\]
+Indeed the two exponential sums from expanding the cosine agree by the bijection $\rho\mapsto\overline\rho$. Real points contribute once. Thus $z=\rho-\sigma$ and $a_z=m(\rho)|\rho|^{-\alpha}$ with no cancellation.
+
+\begin{theorem}[Reciprocal endpoint]\label{recip}
+The displayed cuts have a common local $L^2$ limit $H_\sigma$. For a rate admissible schedule and each $S\in\{D,W,F_X\}$ formed from $H_\sigma$ and $G_X$,
+\[
+ \lim_{T\to\infty}T^{-1}\log(1+S)
+ =2\sup\big(\{0\}\cup\{\beta-\sigma:m(\rho)>0\}\big).
+\]
+For uniformly admissible schedules the following three statements are equivalent for each such score.
+\begin{enumerate}
+\item Every supported $\rho$ satisfies $\beta\le\sigma$.
+\item $S=O(1+T)$.
+\item $S=O(T\log T\log\log T)$ as $T\to\infty$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $|k|\ge2$, $|\rho|\ge|k|-1$ in bin $k$. The finitely many remaining points have nonzero modulus. Enlarging a constant gives
+\[
+ A_k\ll \frac{\log(2+|k|)}{(1+|k|)^\alpha},\qquad
+ N(X)\ll(1+X)\log(2+X).
+\]
+The second estimate follows by summing \eqref{count}. The first is square summable since $\log^2 x\ll_\epsilon x^\epsilon$ for $0<\epsilon<2\alpha-1$. In particular at $\alpha=1$ take $\epsilon=1/2$, giving a convergent $3/2$ power sum. By (A1), $N(X)\log(2+X+N(X))=O(\log T(\log\log T)^2)=o(T)$. Lemma~\ref{bins} constructs the limit and Theorem~\ref{main} gives the rate. Confinement sets $d=0$, giving the linear bound under uniform admissibility. That bound implies the third statement, which forces rate zero and thus confinement.
+\end{proof}
+
+\textbf{Application to the zeta spectrum.} Take $m$ to count nontrivial zeros. For this application \eqref{count} is an arithmetic input. At $\sigma=1/2$ the symmetry $\rho\mapsto1-\rho$ turns confinement into the critical-line assertion. This recovers the conditional implication motivating \cite{one}. An independent estimate of the score would still be needed. The argument assumes no spacing bound, concerns reciprocal coefficients distinct from those in Section A and uses no $H^1$ hypothesis at $\alpha=1$.
+\newpage
+\section*{9a. A quantitative estimate on fine meshes}
+At $\alpha=1$, impose one extra condition on the uniformly admissible observation, namely $X\ell_I\le B$ for every cell eventually. Increase $B\ge1$ so that $\lambda_I\le B\ell_I^2$ as well. Write
+\[
+ \mathcal E_d(T)=\begin{cases}T&d=0,\\ e^{2dT}&d>0.\end{cases}
+\]
+\begin{theorem}[Fine-mesh bound]\label{fine}
+Under the preceding hypotheses of Section 9 and the fine-mesh condition, for each $S\in\{D,W,F_X\}$ one has
+\[
+ S(T)\ll\mathcal E_d(T)\frac{\log^2 X}{X}
+ \ll\mathcal E_d(T)\frac{(\log\log T)^2}{\log T}.
+\]
+Thus $S(T)=o(T)$ is equivalent to confinement. At $d>0$, $S(T)=o(e^{2dT})$. Constants can depend on $d$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{bins} on a unit interval translated by $a\ge0$. For a finite sum with bin masses $b_k$ the energy is $\ll e^{2da}\sum b_k^2$. Cover the horizon by unit intervals going backward from $T$, covering the initial remainder by $[0,1]$. For $d>0$ sum the geometric series. For $d=0$ use at most $T+1$ intervals. This gives a factor $O(\mathcal E_d(T))$.
+
+For $R\ge16$, the shell $R\le1+|k|<2R$ contributes $O(\log^2 R/R)$ to the squared bin masses. Doubling $R$ reduces this majorant by a factor at most $4/5$. The bins meeting $|\Im z|>X$ satisfy $1+|k|\ge X$. Apply the bound first to $f_Y-f_X$, then let $Y\to\infty$ in local $L^2$ at fixed $T$. The derivative bin masses up to $X$ are $O(\log X)$ in $O(X)$ bins. Hence
+\[
+ \|f-f_X\|_2^2\ll\mathcal E_d(T)\log^2 X/X,\qquad
+ \|G_X\|_2^2\ll\mathcal E_d(T)X\log^2 X.
+\]
+On $I=[a,a+\ell]$, subtract the constant $f_X(a)$ from the value input. This changes only the fitted intercept. The fundamental theorem of calculus and Cauchy--Schwarz give $\|f_X-f_X(a)\|_{L^2(I)}^2\le\ell^2\|G_X\|_{L^2(I)}^2$. The moment estimate in Section 12 applied on this cell therefore gives
+\[
+ F_{X,I}\le1256B\|f-f_X\|_{L^2(I)}^2+1258B\ell^2\|G_X\|_{L^2(I)}^2.
+\]
+Sum over cells using $\ell\le B/X$ and $D,W\le F_X$. The converse follows from Theorem~\ref{recip}.
+\end{proof}
+\newpage
+\section*{9b. Scope of the endpoint and an adaptive zeta test}
+\textbf{A prefactor obstruction.} If $d>0$ is attained, a fixed positive lower prefactor multiplying $e^{2dT}$ is incompatible with Theorem~\ref{fine} on these meshes. A claim of that strength in the setting of Paper I \cite{one} must be restricted accordingly. Lower bounds at exponents strictly below the edge are consistent with this estimate.
+
+\textbf{Why width matters.} Put unit multiplicities at $1/2\pm i$ and $\sigma=1/2$. The field is $c\cos t$, $c=2/|1/2+i|$. Take $h=1/\log T$, $X=1/h$, weights $h^2$ and cells $[0,T-h]$, $[T-h,T]$. These satisfy (A1)--(A3) and uniform admissibility. The first cell violates the width bound. On $[0,L]$, $L=T-h$, the squared norm of the affine projection of $\cos t$ is
+\[
+ \frac{\sin^2 L}{L}+\frac{12}{L^3}
+ \left(\tfrac L2\sin L+\cos L-1\right)^2=O(L^{-1}).
+\]
+The minimal value residual alone is $c^2L/2+O(1)$. Both $W$ and $F_X$ therefore fail to be sublinear.
+
+\textbf{An alternative using actual zeros.} There is also a finite test independent of the unit-bin count. Set $L=\log T$, $v=\rho-1/2$ and $A(v)=m(\rho)/|\rho|$. Write $V_n=\{v\ne0:|\Im v|\le n\}$ on this support. For large $T$ choose the largest nonnegative integer $n\le\lfloor L\rfloor$ such that
+\[
+ |V_n|\le L,\qquad \sum_{v\in V_n}|v A(v)|\le L.
+\]
+Each fixed $n$ eventually qualifies by local finiteness, so $n(T)\to\infty$. This adaptive cutoff need not be comparable to $\log T$. Define
+\[
+ U(T)=\int_{T-1/L}^T\left|\sum_{v\in V_{n(T)}}v A(v)e^{vx}\right|^2 dx.
+\]
+Under RH the integrand is at most $L^2$, giving $U(T)\le L$. Otherwise reflection gives a fixed $w$ with $\Re w>0$. The single late cell with weight $L^{-2}$ and zero value input has penalty $U(T)/L^2$. The Section 5 isolation proof applies since the target is eventually retained, the band is $O(L)$, and the cardinality cost is $O(L\log T)=o(T)$. Hence $\log(1+U(T)/L^2)/T\ge\Re w$ eventually. Thus RH is equivalent to $U(T)\le\log T$ at arbitrarily large horizons, or to $U(T)\le e^{\varepsilon T}$ at arbitrarily large horizons for every $\varepsilon>0$. This test uses the zeros in its definition. Section A uses only prime powers.
+\newpage
+\section*{10. Spectral compression versus finite-window inference}
+If the retained exponents are available, $\max(\{0\}\cup\{\Re z:|\Im z|\le X\})$ already tends to $d$. Indeed each fixed exponent is eventually retained and the maximum is bounded by $d$. Theorem~\ref{main} concerns the information left after the exponents and coefficients are discarded and only a scalar score history is retained. Computing that history requires an observation of $G_X$ or the spectral data to synthesize it.
+
+\begin{theorem}[Finite-window obstruction]\label{obstruction}
+Fix a horizon $H>0$ with nonempty cells and a positive cutoff. Even on the spectral class of Section 1, none of $d,D(H),F_X(H),W(H)$ is a function of the restriction $f|_{[0,H]}$ alone.
+\end{theorem}
+\begin{proof}
+Compare the zero field to $f(t)=e^{at}p(t)$ for $a>0$, where $p$ has period $2H$, equals zero on $[0,H)$ and equals one on $[H,2H)$. Its Fourier coefficients are
+\[
+ c_0=\tfrac12,\qquad
+ c_k=\frac{(-1)^k-1}{2\pi i k}\quad(k\ne0).
+\]
+Thus $f$ has exponents $a+i\pi k/H$ for its nonzero coefficients. Fourier convergence in $L^2$ on a period gives local $L^2$ convergence after multiplication by $e^{at}$. Each frequency bin contains at most $2+H/\pi$ exponents. Cauchy--Schwarz and Parseval give $\sum A_k^2<\infty$. Also $N(X)=O_H(1+X)$, sufficient for the mode-count assumption with this fixed input as $T\to\infty$.
+
+Both restricted fields vanish almost everywhere, so all their value fits vanish. Their edges are $0$ and $a$. The second field's derivative observation $G_X$ contains $(a/2)e^{at}$ for every cutoff. A finite sum of distinct exponential modes with a nonzero coefficient cannot vanish on a positive-length interval. Otherwise continuity gives pointwise vanishing and differentiation at an interior point yields a homogeneous Vandermonde system with invertible matrix. Thus $D(H)>0$ and $F_X(H)>0$ for the second input. The product model is closed, and a zero cost would force the fitted lines to vanish on every cell and hence $G_X$ to vanish there. Therefore $W(H)>0$ as well.
+\end{proof}
+
+\textbf{Order of quantifiers.} For each prescribed window we constructed a pair depending on the window. We did not construct a fixed pair agreeing on all windows. The value-only result in Section 8 uses a growing sequence of windows, so it is compatible with this obstruction.
+
+\textbf{Stability.} Even a noiseless asymptotic rate does not imply a uniform finite-time resolution. For $a>0$, the inputs $e^{at}-e^{(a+\epsilon)t}$ and their derivatives converge uniformly to zero on any fixed compact interval as $\epsilon\downarrow0$, while the positive edges approach $a$. Constants in Section 5 depend on the fixed target and its isolation distance.
+\newpage
+\section*{11. Strict refinement of the observations}
+For observations on a common input class, write $A\preceq B$ when equality of $B$-outputs implies equality of $A$-outputs. Indeed, set $u(B(x))=A(x)$. The implication makes $u$ well defined, and conversely $A=u\circ B$ implies it. Write $\prec$ when the reverse implication fails. This is the fiber criterion of Paper II \cite{two}. Let $H_E,H_D$ be the complete histories of $E,D$ for $T\ge e$.
+
+\begin{theorem}[Strict refinement on dyadic grids]\label{chain}
+On the class of Section 1 with the complete dyadic cells of Section 3, $X=1/h$ and $\lambda_I=h^2$,
+\[
+ \boxed{H_E\ \prec\ (H_E,d)\ \prec\ (H_E,H_D).}
+\]
+The middle observation is the least refinement of $H_E$ that expresses $d$, up to relabeling of attained outputs.
+\end{theorem}
+\begin{proof}
+The first weak inclusion is projection. For the second, Theorem~\ref{main} recovers $d$ as half the logarithmic rate of $H_D$, since the dyadic schedule is uniformly admissible. Equality of the histories forces equality of their limits.
+
+Let $f$ be the growing interpolant of Section 3 with edge $a>0$. The inputs $0$ and $f$ have identical zero histories of value errors and different edges. This proves the first strictness. For the second compare $f$ and $2f$. The value histories are again zero, and rescaling nonzero coefficients preserves the edge. Linearity of projection and spectral truncation gives $D_{2f}(T)=4D_f(T)$. The positive rate implies that $D_f$ cannot vanish identically. The derivative histories therefore differ.
+
+If $R$ retains the value history and expresses $d$, choose decoders $u,v$ on its image. The unique decoder to the middle observation is $r\mapsto(u(r),v(r))$. This proves the least-refinement property in the terminology of \cite{two}. Replacing $d$ with $H_D$ gives the analogous property for the last observation, a strictly more demanding diagnostic.
+\end{proof}
+
+\textbf{Meaning of the refinement.} The first step restores a distinction between growth and confinement. The second preserves amplitude information irrelevant to that binary question and to the numerical edge. Minimality is with respect to the specified outputs. No claim is made that the derivative history is a minimal measurement scheme for recovering $d$.
+
+\textbf{Relation to the Hilbert-space witness.} The order above concerns fibers of maps on spectral data. The squared distance $W$ concerns approximation inside a single product space. The two are linked by the rate theorem, which also lets the history of $W$ express $d$. The proof does not require maps identifying the Hilbert spaces at different horizons. A change in score need not identify a change in the edge, as the rescaling pair shows.
+\newpage
+\section*{12. Scope of the results and verification}
+\textbf{Separating the two schedule classes.} For $T_n=n+h_n^2$ and $h_n=1/\lceil\log n\rceil$, retain the last fragment of length $h_n^2$ with global penalty $h_n^2$. Use regular complete cells with $h=1/\log T$ and weights $h^2$ at other horizons. Choose $X=1/h$ throughout. Along the displayed subsequence $C_{T_n}=1+12/h_n^2$ diverges, yet $\log C_T=o(T)$. This schedule is rate admissible without uniform comparison. Section 3 shows the failure that an exponentially small fragment can cause.
+
+\textbf{Why localization matters.} Keep (A2)--(A3) but take $h=e^{-T}$, $X=T$ and one final cell of length $h$ and weight $h^2$. For $f=e^{at}$ with $0<a<1/2$, the zero model costs at most $(1+a^2h^2)he^{2aT}$. Even $F_X\le13W$ tends to zero. Alternatively retain (A1)--(A2) and use only $[0,h]$ with weight $h^2$. The same field gives $F_X=O(h)$ without (A3). These examples test the hypotheses as groups. They do not establish necessity of a particular logarithmic schedule.
+
+\textbf{Hypotheses.} In \texttt{PaperIII.Windows}, take the auxiliary radius $T$, the retained nonzero modes of height at most $X$, and $B_T=\max(1,\lambda_{\max},\max_I\lambda_I/\ell_I^2)$. The count assumption survives dropping zero. Conditions (A1)--(A3) give $X\to\infty$, $X=o(T)$ and positive lower bounds on $L\log T$ and $\lambda_*\log^2 T$. Rate admissibility implies $\log B_T=o(T)$. Disjoint interiors give disjoint half-open cells and total length at most $T$.
+
+\textbf{Proof interfaces.} In this namespace \texttt{identity} constructs the field and proves all three rates. The theorem \texttt{mixedRateBins} handles any representative of the local limit. The code uses the moments in Section 2 directly. If $V_I=\int_I|f|^2$, Cauchy--Schwarz bounds the intercept by $\sqrt{V_I/\ell_I}$ and the slope by $12\sqrt{V_I/\ell_I^3}$. Hence $\|p_I\|_2^2\le169V_I$. Using $|x-y|^2\le2|x|^2+2|y|^2$ on each residual gives the checked bound
+\[
+ F_X\le628B_T\|f\|_{L^2(0,T)}^2+2\lambda_{\max}\|G_X\|_{L^2(0,T)}^2 .
+\]
+The lower proof uses shifts as in Section 5. At $\alpha=1$, \texttt{reciprocalIdentity} proves the cosine formula and rates, and \texttt{linearIff} proves the linear criterion with bounded $\lambda_I(1+X)^2$ and $\lambda_I/\ell_I^2$. The multiplicity function and count are inputs. The audit does not cover the weaker schedule for $W$ alone, the counterexamples, the two-grid proof or the separate analytic proofs in Section C. Section 12a details the actual zeta specialization.
+
+\textbf{Method.} Section 5 uses classical annihilating filters \cite{prony}. The auxiliary support separation in \cite[Sec.~6]{ns} and the high-order vanishing construction discussed in \cite[p.~3]{abc} motivate two design questions. Can unwanted interactions be removed exactly? How much does the auxiliary construction cost? Here those costs are bounded directly. Neither external result is a premise of the theorems.
+
+\newpage
+\section*{12a. Lean proof map and the remaining inputs}
+The accompanying Lean 4.19.0 project uses Mathlib v4.19.0. Names below are in the namespace \texttt{PaperIII}. Its 54 modules contain 222 audited theorem and lemma declarations. The audit reports zero \texttt{sorry} placeholders and only the foundational dependencies \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} or subsets thereof. Assumptions of a theorem are separate from these dependencies.
+
+\textbf{Arithmetic target.} In \texttt{primeObs}, Mathlib's von Mangoldt function supplies the coefficients. The code writes $n^{-1/2}$ as $\exp(-\log n/2)$. The maximum \texttt{peak} uses Section A's grid. The main Lean result is
+\[
+ \texttt{PaperIII.primePowerFromBalance}.
+\]
+It proves the limit and the bounded-subsequence equivalence with Mathlib's \texttt{RiemannHypothesis} from two inputs.
+\begin{enumerate}
+\item \texttt{UnitCount zetaMult C} for some $C\ge0$. For each unit bin, the sum of analytic multiplicities over every finite subset is bounded by $C\log(2+|k|)$. Section C uses the classical local count. The Lean project does not derive it.
+\item \texttt{VerticalBalance}. The left-line integrand is integrable for every $x\ge0$. At each such $x$ there are heights $H_n=2\sqrt{t_n}$ with $t_n\to\infty$ along which
+\[
+ \lim_n\sum_{|\Im v|\le H_n} b_v e^{vx}=e^{x/2+1/4}-I_2(x)+I_{-1}(x).
+\]
+The line integrals have their actual zeta integrands. The residue calculation, construction of good heights and horizontal estimates of Section C remain outside Lean.
+\end{enumerate}
+
+\textbf{Checked steps.} \texttt{termIntegral} and \texttt{rightLineSum} prove Gaussian inversion and dominated interchange. The count gives absolute convergence in \texttt{absoluteZeros}. The lemma \texttt{heightLimit} identifies the height limit with the unordered sum. The norm identity in \texttt{leftNorm} gives the factor $e^{-3x/2}$ in \texttt{leftEstimate}. These yield \texttt{ContourShift} and then the signed formula for independent finite subsets.
+
+The lemma \texttt{primeTail} uses $\sum\Lambda(n)/n^2<\infty$ to give $O(e^{-N/4})$ for $N\ge400$. The sharper arithmetic estimate in Section D is handwritten. The lemma \texttt{spectralTail} gives $O(e^{-N})$ from the count. The result \texttt{gCount} checks the sample budget. The theorem \texttt{SampleData.limit} uses the specified grid and bounded error on the whole interval. Section B allows other sample counts and error at sample points only.
+
+\textbf{Other results.} \texttt{Windows.reciprocalSharp} gives the fine-mesh conclusion. \texttt{zetaSparse} and \texttt{zetaSubexp} verify the adaptive test without either input above. They prove equivalences. No unconditional bound implying RH is claimed.
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{one} A. Akbari Esfahani. \emph{A Structural Spline-Penalized Tail Bound for $L$-Functions}. \href{https://github.com/aakbarie/SPTB-RiemannHypothesis/blob/46ba4dd1dc1fa46cd7711aa30c74f3d888964444/paper_clean/parts/part1.tex}{Definitions} and \href{https://github.com/aakbarie/SPTB-RiemannHypothesis/blob/46ba4dd1dc1fa46cd7711aa30c74f3d888964444/paper_clean/parts/part2.tex}{Horocycle Conjecture}. Unpublished manuscript, 2026.
+\bibitem{two} A. Akbari Esfahani. \href{https://github.com/aakbarie/SPTB-RiemannHypothesis/blob/46ba4dd1dc1fa46cd7711aa30c74f3d888964444/paper_witness/main.tex}{\emph{Witness Functors: Representational Limits, Approximation, and Certified Refinement}}. Unpublished manuscript, 2026.
+\bibitem{prony} G. Plonka and M. Tasche. \href{https://na.math.uni-goettingen.de/pdf/gamm-tma-pl-ta-rev1.pdf}{\emph{Prony Methods for Recovery of Structured Functions}}. 2014, Section 2.
+\bibitem{ns} OpenAI. \href{https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf}{\emph{Finite Time Blowup for Navier--Stokes}}. 2026, Section 6.
+\bibitem{abc} OpenAI. \href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\emph{The abc Conjecture}}. December 11, 2026.
+\bibitem{siu} Y.-T. Siu. \href{https://abel.math.harvard.edu/archive/213b_spring_05/borel_caratheodory.pdf}{\emph{Borel--Carath\'eodory and the logarithmic derivative of the Riemann zeta function}}. Harvard Math 213b, Spring 2005, p.~3.
+\end{thebibliography}
+\endgroup
+\end{document}

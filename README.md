@@ -4,15 +4,17 @@
 **Contact**: akbar.esfahani@gmail.com
 **Date**: March 2026
 
-## Paper III — Spectral Rigidity Under Observational Compression
+## Paper III — Spectral rigidity from finite samples
 
-[Manuscript v4](paper_spectral/Paper-III-v4.pdf) · [Alpha-one verification supplement](paper_spectral/Paper-III-Alpha-One.pdf) · [Lean sources and build instructions](paper_spectral/README.md)
+[Manuscript v6](paper_spectral/Paper-III-v6.pdf) · [LaTeX](paper_spectral/Paper-III-v6.tex) · [Prime-power verification package](paper_spectral/releases/Paper-III-Prime-Power-Lean.zip) · [All releases](paper_spectral/releases/README.md)
 
-Lean verifies the mixed growth identity for all three scores under the
-square-summable bin and window hypotheses. The reciprocal-weight result at
-α = 1 assumes a unit-bin multiplicity bound. Establishing that input for
-actual zeta zeros and proving an independent linear score bound remain open
-in this formalization.
+Section A relates the growth of a finite prime-power observation to the real
+parts of zeta zeros. The accompanying project proves the growth identity and
+two boundedness criteria for RH. An independent arithmetic bound on the
+observation remains open in this project.
+
+The [v4 project](paper_spectral/README.md) covers the earlier mixed scores.
+Its modules and build instructions remain separate from the v6 package.
 
 ## Witness Functors revision (November 2026)
 

@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Paper III | Multiplicative ratios},pdfauthor={Akbar Akbari Esfahani}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\pagestyle{myheadings}\markright{Paper III \quad / \quad Research supplement \hfill Multiplicative ratios \quad}
+\newcommand{\sect}[1]{\par{\large\bfseries\color{teal}#1}\par}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Rea}{\operatorname{Re}}
+\begin{document}
+{\small\scshape Akbar Akbari Esfahani \hfill 16 December 2026}\par
+{\LARGE\bfseries Multiplicative ratios and the quarter bound}\par
+{\large Paper III \enspace $\cdot$ \enspace Far pairs of distinct primes}\par
+\textbf{Result.} We remove a region of the far pairs by an elementary estimate at $\delta=1/4$. In the remaining region, even exact summation within narrow ratio bins leaves total variation of order at least $\e^N$. The required signed upper bound is still open in this work.
+
+\sect{1. The ratio and the geometric mean}
+For $N\ge 9$ take $\mathcal P_N=\{p\text{ prime}:|\log p-N|\le 3\sqrt N\}$. All sums count ordered pairs. In the notation of the Euler and prime-pair supplements put
+\[
+ g=\frac1{2\sqrt\pi},\qquad B=\e^{\pi^2},\qquad
+ a_p=g\frac{\log p}{\sqrt p}\e^{-(x-\log p)^2/4},\qquad
+ z_p=a_p(1+B\e^{\ii\pi(\log p-x)}).
+\]
+Write $K_{pq}(x)=\Rea(z_p\overline{z_q})$. For distinct primes, the fraction $p/q$ is reduced. Equality of two such ratios forces equality of both ordered pairs. Grouping by exact ratio therefore gives singleton groups. To analyze nearby ratios use
+\[
+ d=\log(p/q),\qquad m=\log\sqrt{pq}.
+\]
+The cosine addition law gives the exact identity
+\[
+ K_{pq}(x)=a_pa_q\left[1+2B\cos(\pi(m-x))\cos(\pi d/2)+B^2\cos(\pi d)\right].
+\]
+The term involving $m$ matters. Even though $B$ is large, it is constant as $N$ grows. Dropping this term solely on the basis of its coefficient cannot justify an exponential saving.
+
+\sect{2. An arithmetic bound outside an ellipse}
+Completing the square gives $a_p=g(\log p)p^{-1}\exp(x/2+1/4-(\log p-x-1)^2/4)$. Since $\log p\le 2N$, we obtain
+\[
+ |K_{pq}(x)|\le \frac{(2N(1+B)g)^2}{pq}\e^{x+1/2-P},\qquad
+ P=\frac{(m-x-1)^2}{2}+\frac{d^2}{8}.
+\]
+For every $x\le N+1$ we have the following bound, even including diagonal pairs.
+\[
+ \boxed{\displaystyle\sum_{P\ge N/2+4\log N}|K_{pq}(x)|
+ \le C\e^{N/2}},\qquad C=36((1+B)g)^2\e^{3/2}.
+\]
+Indeed $\sum_{p\in\mathcal P_N}1/p\le 1+2N\le 3N$ by the harmonic sum estimate. The factor $\e^{-4\log N}$ cancels the resulting fourth power of $N$. This proof uses no zero confinement hypothesis. See \texttt{ratioInjective}, \texttt{ratioKernel}, \texttt{pairMajor} and \texttt{ratioTail}.
+\newpage
+\sect{3. What survives the cutoff}
+Let $\Omega_N(x)$ consist of the pairs in $\mathcal P_N^2$ satisfying both restrictions
+\[
+ |p-q|>\lfloor\e^{N/3}\rfloor,\qquad
+ d^2+4(m-x-1)^2<4N+32\log N.
+\]
+Write $R_N(x)=\sum_{\Omega_N(x)}K_{pq}(x)$. The nearby-pair estimate in the previous supplement and the preceding tail bound show that for all sufficiently large $N$ and every $x\le N+1$,
+\[
+ \sum_{\substack{p\ne q\\(p,q)\notin\Omega_N(x)}} |K_{pq}(x)|
+ \le (1+C)\e^{N/2}.
+\]
+The Lean theorem \texttt{localization} also covers replacing the kernel by any real function of it satisfying $|f(u)|\le |u|$. The identity and the absolute value are both allowed.
+
+\textbf{Exact remaining criterion.} For integer $N$ write $x_j=N+j/N^2$. By \texttt{regionIff}, the following two statements are equivalent.
+\begin{enumerate}
+\item There is a constant $A>0$ such that for infinitely many positive integers $N$,
+\[
+ R_N(x_j)\le A\e^{N/2}
+ \quad\text{for every integer }0\le j\le\lfloor N^{3/4}\rfloor.
+\]
+\item Every nontrivial zero $\rho$ of the Riemann zeta function satisfies $\Rea\rho\le 3/4$.
+\end{enumerate}
+The transfer uses Paper III's growth theorem. Establishing the first statement independently would give the second. The equivalence proves neither statement on its own.
+
+\sect{4. Why absolute values fail}
+At $x=N$ put $W=\sum_p|z_p|$. The earlier relative error estimate for the prime-power observable and the bound for higher powers give $W\ge\e^{N/2}/4$ eventually by the triangle inequality and $|z_p|\ge a_p$. This step uses analytic input from the earlier work, without assuming a fixed strip.
+
+For any finite family of planar vectors, $\sum_{p,q}|z_p\cdot z_q|\ge W^2/2$. To see this, set $u(z)=(s^2-t^2,2st)/|z|$ for $z=(s,t)\ne0$ and $u(0)=0$. For $z,w\ne0$,
+\[
+ |z||w|+u(z)\cdot u(w)=\frac{2(z\cdot w)^2}{|z||w|}\le 2|z\cdot w|.
+\]
+Sum over pairs and use $|\sum_p u(z_p)|^2\ge0$. Removing the diagonal, bounded by $12((1+B)g)^2 N^3$, and the discarded pairs leaves
+\[
+ \sum_{\Omega_N(N)} |K_{pq}(N)|\ge \e^N/64
+\]
+eventually. See \texttt{gramLower}, \texttt{bigMass} and \texttt{absoluteLower}.
+\newpage
+\sect{5. Cancellation within narrow ratio bins is insufficient}
+Let $k:\mathbb R\to\mathbb N$ assign labels with centers $c_i$ such that $|d-c_{k(d)}|\le 1/64$ for all real $d$. At the first sample define
+\[
+ S_i=\sum_{\substack{(p,q)\in\Omega_N(N)\\k(\log(p/q))=i}}K_{pq}(N),
+ \qquad \sum_i S_i=R_N(N).
+\]
+Only occupied bins matter. For all sufficiently large $N$, uniformly over the labels and centers, including choices depending on $N$, \texttt{ratioBinBarrier} gives
+\[
+ \boxed{\displaystyle \sum_i |S_i|\ge \e^N/128.}
+\]
+\textbf{Proof.} Choose $\sigma_i$ as the sign of $\cos(\pi c_i)$, taking $+1$ at zero. The Lipschitz estimate for cosine gives $\sigma_{k(d)}\cos(\pi d)\ge-\pi/64\ge-1/16$. For $\sigma=\sigma_{k(d)}$, the kernel identity yields
+\[
+ |K_{pq}|-\sigma K_{pq}\le 2a_pa_q(1+2B+B^2/16)
+ \le \tfrac14|z_p||z_q|,
+\]
+using $B\ge64$ and $|z_p|\ge(B-1)a_p$. Summing and retaining the full $W^2/2$ estimate from Section 4 gives
+\[
+ \sum_i |S_i|\ge\sum_i\sigma_i S_i\ge W^2/4-O(\e^{N/2})\ge\e^N/128
+\]
+eventually. The proof allows arbitrary cancellation within each bin.
+
+\sect{6. How much cancellation is required}
+Put $U=\sum_i\max(S_i,0)$ and $V=\sum_i\max(-S_i,0)$. The full energy $|\sum_p z_p|^2$ is nonnegative, so $R_N(N)\ge-(2+C)\e^{N/2}$ eventually. Using $U-V=R_N(N)$ and $U+V=\sum_i|S_i|$, \texttt{binBalance} proves for each fixed $A$ and all sufficiently large $N$
+\[
+ U\ge\e^N/512,\qquad
+ R_N(N)\le A\e^{N/2}\quad\Longrightarrow\quad V\ge\e^N/512.
+\]
+Thus on successful horizons the relative imbalance $|U-V|/(U+V)$ must be $O_A(\e^{-N/2})$. This last ratio follows by division. The first sample alone cannot certify the full grid.
+
+{\small\textbf{Verification and sources.} Lean 4.33.0-rc2 checked the eight additional modules. The audit covers 326 named Paper III declarations. The signed bound in Section 3 remains a proposition.
+
+A. Akbari Esfahani, \emph{Spectral rigidity from finite samples} (Paper III v6), \emph{Euler cancellation and the fixed strip problem}, and \emph{Distinct-prime correlations after Euler cancellation}, unpublished research drafts, 2026. The analytic foundation incorporates Anthropic, PBC, \href{https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23}{Zeta23}, including its port of \emph{PrimeNumberTheoremAnd}. See the bundled notices.}
+\end{document}
